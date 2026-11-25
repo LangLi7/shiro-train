@@ -84,6 +84,57 @@ pub const VAL_REGELN: [Regel; 7] = [
     Regel { von: "Was gibt dieses Programm aus?", nach: "Was liefert das Programm fuer eine Ausgabe?" },
 ];
 
+/// **Umschreibungen fuer Arithmetik-Aufgaben.**
+///
+/// **Warum eine eigene Tabelle (gemessen am 25.11.2026).** `TRAIN_REGELN` und
+/// `VAL_REGELN` stehen auf den Anfangsphrasen von `logic`, `seq`, `algebra`,
+/// `quant`, `games` und `semantics`. Die Arithmetik-Korpora (`rechnen-v1`)
+/// beginnen aber mit `Rechne: `, `Welches Ergebnis hat ` oder
+/// `Finde den Wert von ` — **keine** dieser Phrasen kommt in den beiden
+/// Tabellen vor. Eine Probe auf `rechnen-v1/heldout` schrieb deshalb **0 von
+/// 51** Datensaetzen um.
+///
+/// Die Tabelle ist getrennt, nicht angehaengt: `umschreibe` waehlt genau eine
+/// Regel ueber `rng_wahl % regeln.len()`, und eine laengere Tabelle wuerde die
+/// Auswahl fuer die anderen Familien verschieben. Hier wird stattdessen die
+/// **erste passende** Regel genommen ([`umschreibe_arith`]).
+///
+/// Die Zielphrasen sind bewusst **neu** — keine davon steht in `rechnen-v1`.
+pub const ARITH_REGELN: [Regel; 5] = [
+    Regel { von: "Rechne: ", nach: "Was ergibt sich aus " },
+    Regel { von: "Berechne ", nach: "Ermittle " },
+    Regel { von: "Welches Ergebnis hat ", nach: "Wie lautet das Ergebnis von " },
+    Regel { von: "Finde den Wert von ", nach: "Bestimme den Wert von " },
+    Regel { von: "Wie viel ist ", nach: "Was macht " },
+];
+
+/// Schreibt eine Arithmetik-Aufgabe um; `None`, wenn keine Regel passt.
+///
+/// Denkweg und Antwort bleiben unberuehrt — dieselbe Grenze wie in
+/// [`umschreibe`]: alles ab der THINK-Marke wird nicht angefasst.
+pub fn umschreibe_arith(record: &[u8]) -> Option<Vec<u8>> {
+    let cut = record
+        .iter()
+        .position(|b| *b == B_THINK)
+        .unwrap_or(record.len());
+    let (kopf, rest) = record.split_at(cut);
+    if kopf.first() != Some(&B_TASK) {
+        return None;
+    }
+    let text = String::from_utf8_lossy(&kopf[1..]).to_string();
+    for r in ARITH_REGELN {
+        if text.contains(r.von) {
+            let neu = text.replacen(r.von, r.nach, 1);
+            let mut out = Vec::with_capacity(record.len() + 16);
+            out.push(B_TASK);
+            out.extend_from_slice(neu.as_bytes());
+            out.extend_from_slice(rest);
+            return Some(out);
+        }
+    }
+    None
+}
+
 /// **Uebersetzt den Aufgabenteil ins Englische**, Denkweg und Antwort bleiben.
 ///
 /// Wendet **alle** Regeln aus [`EN_REGELN`] an, deren deutsche Phrase vorkommt. Greift
