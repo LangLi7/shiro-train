@@ -12353,3 +12353,39 @@ deshalb nur die byte-genaue Spalte, und die ist 0.
 **Entscheidung:** Kein Checkpoint, kein Training, keine Kosten. Der Lauf ist
 damit vollständig vorregistriert: Baseline 0 %, Hypothese Wiederholung,
 Abbruch bei 0 %.
+
+## Runde 5 (25.11.2026) — Der Paraphrase-Transfer ist gemessen: 66,7 % fallen auf 20,0 %
+
+**Was fehlte.** Der Auftrag verlangt vier Messungen; der Paraphrase-Transfer war
+seit Runden ungemessen — der Generator (`src/data/paraphrase.rs`, Runde 495) war
+an keinen Befehl verdrahtet und kannte nur die Anfangsphrasen anderer Familien.
+Auf `rechnen-v1/heldout` schrieb er **0 von 51** Datensätzen um. Es gab nichts
+zu messen.
+
+**Was gebaut wurde.** `ARITH_REGELN` (fünf Formulierungen des Arithmetik-
+Generators) und `umschreibe_arith` — die erste passende Regel statt einer per
+Index. `examples/paraphrase_gen.rs` schreibt Shard und Manifest und **verweigert**
+die Ausgabe, wenn ein umgeschriebener Satz im Training steht. Gemessen:
+**51 von 51** auf `rechnen-v1/heldout`, **2000 von 2000** auf `rechne-100k/val`,
+Trennprüfung gegen 100 000 Trainingsdatensätze bestanden.
+
+**Die Messung** (`steps10500`, m1, dieselben 60 Aufgaben, nur anderer Wortlaut):
+
+| Satz | Antwort | Weg byte-genau |
+|---|---|---|
+| Original | **40 / 60 = 66,7 %** | 66,7 % |
+| Paraphrase | **12 / 60 = 20,0 %** | 16,7 % |
+
+**Ein Formulierungswechsel kostet 46,7 Prozentpunkte.** Der Weg fällt mit: das
+Modell verliert nicht die Antwort, sondern den Lösungsweg.
+
+**Was das heißt:** Die 66,7 % sind Formulierungserkennung mit angehängter
+Prozedur, keine Rechenfähigkeit. Für die Zielgröße 90 % führt der Weg nicht über
+mehr Schritte auf derselben Formulierung, sondern über Daten, in denen dieselbe
+Rechnung in vielen Worten vorkommt.
+
+**Einschränkungen:** ein Checkpoint, ein Seed, 60 Antworten je Seite (±10
+Prozentpunkte), nur Arithmetik, Ersetzung statt Neudichtung.
+
+**Entscheidung:** kein Checkpoint, kein Training, keine Kosten. Details in
+`docs/research/2026-11-25-paraphrase-transfer.md`.
