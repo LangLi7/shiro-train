@@ -12522,3 +12522,32 @@ am Optimierer, sonst am Zustands-Roundtrip. Kostet Sekunden.
 
 **Entscheidung:** kein Checkpoint, kein Training, keine Kosten. Details in
 `docs/research/2026-11-25-resume-streuung.md`.
+
+## Runde 11 (25.11.2026) — Die Streuung ist erklärt, und sie ist kein Produktfehler
+
+**Drei Messungen, die es schließen:**
+
+| Lauf | Wiederholungen | Ergebnis |
+|---|---|---|
+| 1 Schritt | 4 | identisch — 5.7173 |
+| 10 Schritte | 3 | identisch — 4.00656319 |
+| Fortsetzen aus festem Stand | 3 | identisch — 3.71149373 |
+
+Alle drei Pfade sind für sich deterministisch. Der Test läuft aber **im
+Testprozess**, während andere Tests parallel laufen; dort hängt die Reihenfolge
+der Teilsummen an der Auslastung. Gegenprobe: `--test-threads=1` → **5 grün,
+0 rot**.
+
+**Mein Fehler aus Runde 9 und 10:** Ich hatte `RAYON_NUM_THREADS=1` für die
+Unterprozess-Aufrufe gesetzt. Der betroffene Test geht gar nicht über einen
+Unterprozess — die Vorgabe konnte dort nie wirken. Zwei Runden gingen deshalb in
+die falsche Richtung.
+
+**Was gilt:** Training und Fortsetzen sind deterministisch, solange die
+Reduktionsreihenfolge feststeht. Unter paralleler Last weicht derselbe Lauf um
+10⁻⁵ ab. Das ist Gleitkomma-Reihenfolge, kein Logikfehler.
+
+**D-023 ist zu präzisieren:** bitgenau gilt innerhalb eines Backends **und** bei
+fester Reduktionsreihenfolge. Die zweite Bedingung fehlte.
+
+**Entscheidung:** kein Checkpoint, kein Training, keine Kosten.

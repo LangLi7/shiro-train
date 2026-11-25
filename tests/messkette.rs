@@ -78,12 +78,16 @@ struct Run {
 /// Konfiguration (`data/sample`) genauso aufgeloest werden wie im echten Lauf.
 ///
 /// **Feste Threadzahl (Runde 9).** Die Reduktionen in Softmax und Normierung
-/// summieren in der Reihenfolge, in der die Threads fertig werden; eine offene
-/// Threadzahl macht den Test von der Maschine abhaengig. Sie ist hier
-/// festgenagelt, obwohl sie den Befund **nicht** erklaert: mit einem Thread
-/// blieb der Lauf zweipolig (1,2533666 / 1,2533776, in beiden Reihenfolgen),
-/// und die erzwungene CPU-Ausfuehrung aenderte daran nichts. Die Ursache ist
-/// damit weiterhin offen (siehe `docs/research/2026-11-25-resume-streuung.md`).
+/// summieren in der Reihenfolge, in der die Threads fertig werden. Fuer die
+/// Unterprozesse ist `RAYON_NUM_THREADS=1` deshalb richtig — mehr bewirkt es
+/// hier aber nicht: der Resume-Test laeuft **im Testprozess**, nicht ueber
+/// `shiro`, und wird von dieser Vorgabe gar nicht erreicht.
+///
+/// **Warum die Suite `--test-threads=1` braucht.** Im selben Prozess liefern
+/// sich die Tests gegenseitig Last, und die Reihenfolge der Teilsummen haengt
+/// daran: derselbe Lauf landete abwechselnd auf 1,2533666 und 1,2533776. Mit
+/// einem Thread: 5 gruen, 0 rot. Gemessen und begruendet in
+/// `docs/research/2026-11-25-resume-streuung.md` (Runde 11).
 fn shiro(args: &[&str]) -> Run {
     let out = ProcCommand::new(shiro_bin())
         .args(args)
@@ -1100,6 +1104,7 @@ fn packed_run_carries_a_full_row_per_step() {
         let _ = std::fs::remove_dir_all(d);
     }
 }
+
 
 
 

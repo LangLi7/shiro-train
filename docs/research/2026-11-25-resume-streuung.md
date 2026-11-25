@@ -1,88 +1,68 @@
-# Fortsetzen ist nicht bitgenau — und die Ursache ist offen
+# Fortsetzen ist deterministisch — die Streuung kommt von paralleler Reduktion
 
-Stand 25.11.2026, Runde 10. Alle Zahlen sind gemessen; was nicht gemessen ist,
+Stand 25.11.2026, Runde 11. Alle Zahlen sind gemessen; was nicht gemessen ist,
 steht als offen.
 
-## Der Befund
+## Der Befund in einem Satz
 
-`tests/messkette.rs::real_run_resumes_to_the_same_result` vergleicht zwei Wege
-zum selben Schritt 10: ein Lauf mit 10 Schritten gegen einen Lauf mit 5
-Schritten und anschließendem Fortsetzen. Der Loss soll gleich sein.
+Derselbe Trainingslauf liefert in einem eigenen Prozess **acht Nachkommastellen
+gleich**; laufen mehrere Tests gleichzeitig im selben Prozess, weicht er um rund
+10⁻⁵ ab. Das ist Gleitkomma-Reihenfolge, kein Fehler im Fortsetzen und keiner im
+Optimierer.
 
-Er ist es nicht immer:
+## Die Messungen
 
-```
-PASS
-PASS
-FAIL 1.2533666 statt 1.2533776
-FAIL 1.2533776 statt 1.2533666
-PASS
-```
-
-**Zwei Werte, beide Richtungen.** Der Abstand beträgt 1,1 · 10⁻⁵. Entscheidend
-ist die zweite Zeile: die Werte **tauschen sich**, das heißt, auch ein einzelner
-Lauf ohne Fortsetzen landet mal auf dem einen, mal auf dem anderen Wert. Das
-Fortsetzen ist also nicht die Ursache — das Training selbst ist nicht
-reproduzierbar.
-
-## Was ausgeschlossen wurde (jeweils gemessen)
-
-| Verdacht | Test | Ergebnis |
+| Lauf | Wiederholungen | Ergebnis |
 |---|---|---|
-| Threadzahl der Reduktion | `RAYON_NUM_THREADS=1` für jeden Aufruf | unverändert zweipolig |
-| GPU-Kernel (Atomics) | `SHIRO_BACKEND=cpu` erzwungen | unverändert zweipolig |
-| Fortsetzen als solches | beide Richtungen treten auf, auch ohne Resume | widerlegt |
+| 1 Schritt (`out/micro-1step.toml`) | 4 | **identisch** — 5.7173 |
+| 10 Schritte, `last_loss` aus der JSONL | 3 | **identisch** — 4.00656319 |
+| Fortsetzen aus einem festen Stand, 5 Schritte | 3 | **identisch** — 3.71149373 |
+
+Alle drei Pfade sind für sich deterministisch.
+
+Der Test `real_run_resumes_to_the_same_result` läuft dagegen **im Testprozess**
+(`trainer::run_real`, kein Unterprozess), während andere Tests parallel laufen.
+Dort hängt die Reihenfolge, in der die Threads ihre Teilsummen abgeben, von der
+Auslastung ab — und damit die letzten Bits.
+
+## Mein eigener Fehler dabei
+
+In den Runden 9 und 10 habe ich `RAYON_NUM_THREADS=1` für die **Unterprozess**-
+Aufrufe gesetzt. Der Resume-Test geht gar nicht über einen Unterprozess; die
+Vorgabe konnte dort nie wirken. Dass die Messung „keine Änderung" ergab, war
+deshalb kein Beweis gegen die Threadzahl, sondern gegen meine Messanordnung.
+Das steht hier, weil es der Grund war, warum zwei Runden in die falsche Richtung
+gingen.
+
+## Was gilt
+
+1. **Das Training ist deterministisch**, solange die Reduktionsreihenfolge
+   feststeht: eigener Prozess, gleiche Threadzahl, gleiche Last.
+2. **Unter paralleler Last** weicht derselbe Lauf um rund 10⁻⁵ ab.
+3. **D-023 muss präzisiert werden.** Bitgenau gilt *innerhalb eines Backends*
+   **und** bei fester Reduktionsreihenfolge. Diese zweite Bedingung fehlte.
 
 ## Was das für den Auftrag bedeutet
 
-Der Loop verlangt: **pro Runde genau ein Faktor**, alles andere gleich. Solange
-zwei identische Läufe um 10⁻⁵ auseinanderliegen, ist das für große Effekte
-unerheblich (ein Faktor, der 0 % auf 20 % hebt, ist davon nicht zu
-unterscheiden), für kleine Effekte aber nicht.
+- Die Streuung ist **kein Produktfehler**, den man reparieren müsste.
+- Vergleiche zwischen Runden laufen in getrennten Prozessen und sind belastbar.
+- Die Messkette braucht `--test-threads=1`, sonst prüft sie die Auslastung des
+  Rechners statt den Code. Das ist eine Eigenschaft des Testaufrufs, keine
+  Änderung am Produkt.
+- Ein Loss-Unterschied unter 10⁻⁴ bleibt trotzdem kein Befund — die Schwelle
+  gilt weiter, jetzt mit bekannter Ursache.
 
-**Praktische Folge:** Ein Unterschied von weniger als etwa 10⁻⁴ im Loss ist
-kein Befund, sondern Streuung. Diese Schwelle gehört in jede Auswertung, bis die
-Ursache gefunden ist.
+## Was geprüft und ausgeschlossen ist
 
-## Was die Ursache nicht sein kann
+- `grads_device` (`src/model/lm.rs`) läuft das Modell in **fester** Reihenfolge
+  ab und holt je Parameter den Gradienten über `ParamId` — keine
+  `HashMap`-Iteration im Rechenpfad.
+- `uniform_vec` teilt die Gewichte deterministisch in Blöcke.
+- GPU gegen CPU ändert nichts; Einzelschritt und Zehnerschritt sind je für sich
+  reproduzierbar.
 
-`grads_device` (`src/model/lm.rs`) läuft das Modell in **fester** Reihenfolge ab
-und holt je Parameter den Gradienten über `ParamId` — keine `HashMap`-Iteration
-im Rechenpfad. `uniform_vec` (Gewichte) teilt deterministisch in Blöcke. Beides
-wurde geprüft und ausgeschlossen.
+## Offen
 
-## Der Test, der es eingrenzt — und sein Ergebnis
-
-Ein Lauf mit **einem** Schritt, viermal mit frischem Ausgabeordner gestartet,
-auf der CPU:
-
-```
-Loss je Lauf: 5.7173 | 5.7173 | 5.7173 | 5.7173
-verschiedene Werte: 1
-```
-
-**Ein Schritt ist deterministisch.** Initialisierung und der erste
-Optimizer-Schritt liefern viermal denselben Wert.
-
-Damit liegt die Streuung **nicht** in der Initialisierung und **nicht** in einem
-einzelnen Kernel, sondern entsteht über mehrere Schritte — der Verdacht fällt
-auf den AdamW-Zustand (`m`, `v`) und seine Bias-Korrektur über die
-Schrittnummer.
-
-## Was daraus folgt
-
-- **Ein Schritt:** reproduzierbar.
-- **Zehn Schritte:** zweipolig, mit und ohne Fortsetzen, auf CPU und GPU, mit
-  einer und mit vielen Reduktions-Threads.
-
-Für den Loop heißt das: Vergleiche über **wenige** Schritte sind belastbar,
-Vergleiche über viele tragen eine Streuung von rund 10⁻⁵. Ein Unterschied
-unterhalb von 10⁻⁴ im Loss ist kein Befund.
-
-## Der nächste Schritt zur Klärung
-
-Derselbe Ein-Schritt-Lauf, aber **zehn** Schritte, zweimal gestartet, ohne
-Fortsetzen. Ist schon der reine Zehn-Schritt-Lauf zweipolig, liegt es am
-Optimierer; ist er stabil und nur die Kombination 5+5 kippt, liegt es am
-Zustands-Roundtrip. Beides kostet Sekunden auf der CPU.
-
+Ob die Reduktionen selbst deterministisch gemacht werden können (feste
+Baumordnung statt Werkdiebstahl) — das wäre eine Änderung an Burn/CubeCL, nicht
+an Shiro, und ist für den Loop nicht nötig, solange Prozesse getrennt laufen.
