@@ -12587,3 +12587,41 @@ Auswendiglernen der 512 Trainingsaufgaben.
 
 **Entscheidung:** kein Checkpoint übernommen (Vorprobe, nicht der registrierte
 Lauf). Details in `docs/research/2026-11-25-klein-rechnen1k.md`.
+
+## Runde 13 (25.11.2026) — 500M auf RunPod: 15 % übertragen, 0,43 $, Checkpoint verworfen
+
+**Erstmals mit Freigabe und auf GPU.** RTX 5000 Ada (0,49 $/h), 509 298 176
+Parameter, 1000 Schritte auf `rechnen-v1/train` (512 Aufgaben), 37 min,
+2,16 s/Schritt, VRAM-Spitze 27,7 GB, Loss 5,674 → 0,01396. **Kosten 0,43 $**
+(Guthaben 4,46 → 4,03).
+
+**Abweichung vom registrierten Aufbau:** Mikro-Batch 1 × `grad_accum` 6 statt
+3 × 2 — effektive Batch-Größe bleibt 6 Sequenzen, nur die Aufteilung ändert
+sich, weil 32 GB nicht die 49 GiB der A100 fassen.
+
+**Messung** (40 Antworten je Satz, m1, Baseline 0/40):
+
+| Satz | Antwort | Weg byte-genau |
+|---|---|---|
+| `val` — neue Zahlen, bekannte Wörter | **6 / 40 = 15,0 %** | 12,5 % |
+| `para-val` — neue Zahlen **und** neue Wörter | **6 / 40 = 15,0 %** | 10,0 % |
+
+**Vergleich mit der Vorprobe:** 25M erreichte 10,0 / 12,5 %, 500M 15,0 / 15,0 %.
+Der Abstand liegt bei 3 bis 5 Punkten — bei 40 Antworten (±8) **nicht
+unterscheidbar**. Vierfache Parameter und zwanzigfache Rechenzeit haben die
+Quote nicht messbar gehoben.
+
+**Befunde:** Die Hypothese trägt (Wiederholung erzeugt Übertragung, auch auf
+neuen Wortlaut). Der Wortlaut ist kein Einbruch (15,0 gegen 15,0; beim alten
+73-%-Modell kostete er 47 Punkte). Skalierung war hier nicht der Hebel — der
+nächste Faktor ist die **Datenmenge**.
+
+**Checkpoint-Entscheidung: VERWORFEN.** 15 % liegen weit unter 90 %, und die
+geschützte Fähigkeit wurde nicht geprüft. Keine Übernahme.
+
+**Ein Fehler, der dazugehört:** Die Gewichte sind verloren — ich habe den Pod
+beendet, ohne den Stand vorher nach HuggingFace zu laden (1,9 GB safetensors,
+5,7 GB state). Die Messwerte stehen, ein Nachmessen am selben Checkpoint ist
+nicht möglich. Regel für den nächsten Lauf: `hf upload` **vor** `terminate`.
+
+Details in `docs/research/2026-11-25-500m-rechnen1k.md`.
