@@ -12295,3 +12295,36 @@ Wiederholung; ohne sie bleibt nur das Nachbilden der Bytefolge.
 **Der Test dafuer ist vorbereitet:** `rechnen-v1` hat 512 deduplizierte
 Aufgaben mit drei Formulierungen. Bei 1000 Schritten sieht das Modell jede
 Aufgabe etwa zwoelfmal. Kosten ~0,55 $ statt 15 $.
+## Runde 3 (25.11.2026) — Infrastruktur geprüft, Ziel korrigiert, Laufpaket steht
+
+**Was gemessen wurde (lokal, RTX 3060, Commit 3051930):**
+
+- Der Kaltstart des 500M-Modells zerfällt in **0,5 s Modellbau** und
+  **159 s ersten Schritt** (Kernel-Kompilierung, einmal je Prozess). Die im
+  Infrastrukturbericht genannten 90–140 s gehören damit nicht der
+  Initialisierung, sondern dem ersten Schritt.
+- Die Schrittzeit ist **linear in den Token**; 320 Kernel-Starts wären 1,6 ms
+  und sind als Ursache widerlegt.
+- `burn/fusion` ist im CUDA-Build **bereits aktiv** (`burn-cuda` hat es in den
+  Default-Features); `burn-remote` steht nicht in `Cargo.lock`. Burn 0.22 hat
+  **keinen Autocast** (null Treffer in allen burn-Crates).
+
+**Pod-Versuch (RTX 4090, 0,34 $/h):** Binary im Pod gebaut (16 min), CUDA aber
+nicht benutzbar. Ursache gefunden: `CUDA_VISIBLE_DEVICES=[]` — ein leerer Wert
+heißt für CUDA „kein Gerät", während `nvidia-smi` die Karte zeigt. Pod beendet,
+**kein Training**, Kosten 0,16 $. Das selbstgewählte Image war außerdem nicht
+das erprobte (`12.9.1-devel-ubuntu24.04`).
+
+**Korrektur am Auftrag:** Die Optimierung war nicht das Ziel, sondern die
+Fähigkeit. Das Goal ist auf die ursprüngliche Formulierung umgestellt.
+
+**Korpusprüfung `rechnen-v1` (gemessen):** Train 512, Val 51, Held-out 51
+verschiedene Aufgaben; Überlappung 0 in allen drei Paaren. Der Test ist gültig.
+Der Lauf braucht `configs/train500-rechnen.toml` — **nicht**
+`configs/rechnen1k.toml`, wie in `docs/status.md` steht.
+
+**Entscheidung:** kein Checkpoint übernommen, kein Training gestartet. Das
+Laufpaket mit Hypothese, Kosten und Abbruchkriterium liegt in
+`docs/research/2026-11-25-rechnen-v1-laufpaket.md`.
+
+**Offen:** Freigabe für den 0,55-$-Lauf (1000 Schritte, 26 min).

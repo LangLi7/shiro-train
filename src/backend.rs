@@ -112,14 +112,57 @@ const fn cuda_benutzbar() -> bool {
     false
 }
 
+/// Warum CUDA nicht benutzbar ist - in einem Satz, mit den Fakten vor Ort.
+///
+/// **Warum das existiert.** Die Sonde darunter schlaegt bewusst still fehl, damit
+/// `auto` auf die CPU ausweichen kann. Die alte Meldung nannte aber nur WSL2 -
+/// und am 25.11.2026 sass die Ursache auf einem RunPod-Pod: dort stand
+/// `CUDA_VISIBLE_DEVICES=[]`. Ein leerer Wert heisst fuer CUDA **kein Geraet**,
+/// waehrend `nvidia-smi` die Karte weiterhin anzeigt. Das hat eine Pod-Runde
+/// gekostet, bis der Wert auffiel.
+///
+/// Deshalb nennt die Meldung jetzt, was tatsaechlich zu pruefen ist.
+#[cfg(feature = "cuda")]
+fn cuda_diagnose() -> String {
+    let mut teile: Vec<String> = Vec::new();
+
+    match std::env::var("CUDA_VISIBLE_DEVICES") {
+        Ok(v) if v.trim().is_empty() => teile.push(
+            "CUDA_VISIBLE_DEVICES ist gesetzt, aber LEER - fuer CUDA bedeutet das \
+             'kein Geraet sichtbar', auch wenn nvidia-smi die Karte zeigt \
+             (behelf: unset CUDA_VISIBLE_DEVICES oder CUDA_VISIBLE_DEVICES=0)"
+                .to_string(),
+        ),
+        Ok(v) => teile.push(format!("CUDA_VISIBLE_DEVICES={v}")),
+        Err(_) => teile.push("CUDA_VISIBLE_DEVICES ist nicht gesetzt".to_string()),
+    }
+
+    #[cfg(unix)]
+    {
+        if !std::path::Path::new("/dev/nvidia0").exists() {
+            teile.push("/dev/nvidia0 fehlt - der Treiber ist nicht in den Container gereicht".into());
+        }
+        if let Ok(version) = std::fs::read_to_string("/proc/version")
+            && version.to_ascii_lowercase().contains("microsoft")
+        {
+            teile.push(
+                "WSL2 erkannt: LD_LIBRARY_PATH=/usr/lib/wsl/lib noetig \
+                 (zwei libcuda, docs/gpu-manuelle-einrichtung.md)"
+                    .into(),
+            );
+        }
+    }
+
+    teile.join("; ")
+}
+
 /// CUDA wirklich oeffnen - **nur** uebersetzbar, wenn das Feature da ist.
 #[cfg(feature = "cuda")]
 fn cuda_aufloesen() -> Result<(Device, Gewaehlt)> {
     if !cuda_benutzbar() {
         bail!(
-            "Backend 'cuda' verlangt, aber das Geraet ist nicht benutzbar. \
-             In WSL2 fehlt fast immer LD_LIBRARY_PATH=/usr/lib/wsl/lib \
-             (zwei libcuda, siehe docs/gpu-manuelle-einrichtung.md)"
+            "Backend 'cuda' verlangt, aber das Geraet ist nicht benutzbar. {}",
+            cuda_diagnose()
         );
     }
     Ok((Device::cuda(0), Gewaehlt::Cuda))
@@ -209,6 +252,21 @@ mod tests {
         assert_eq!(Backend::parse("cpu").unwrap(), Backend::Cpu);
         assert_eq!(Backend::parse("flex").unwrap(), Backend::Cpu);
         assert!(Backend::parse("tpu").is_err());
+    }
+
+    /// Die Meldung muss den Wert nennen, der am 25.11.2026 die Ursache war.
+    ///
+    /// Ein Test ueber den Text ist hier richtig: die Meldung ist die einzige
+    /// Ausgabe, die ein Mensch auf einem Pod zu sehen bekommt.
+    #[cfg(feature = "cuda")]
+    #[test]
+    fn cuda_diagnose_nennt_die_sichtbarkeit_des_geraets() {
+        let text = cuda_diagnose();
+        assert!(
+            text.contains("CUDA_VISIBLE_DEVICES"),
+            "die Diagnose muss CUDA_VISIBLE_DEVICES nennen: {text}"
+        );
+        assert!(!text.is_empty());
     }
 
     #[test]
