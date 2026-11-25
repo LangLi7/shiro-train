@@ -176,7 +176,7 @@ schedule = "constant"
 
 [precision]
 weights = "fp32"
-autocast = "bf16"
+autocast = "fp32"
 "#,
         out = toml_path(&dir.join("checkpoints")),
         logs = toml_path(&dir.join("logs")),
@@ -781,7 +781,7 @@ fn real_train_config(data_dir: &Path, out_dir: &Path, log_dir: &Path) -> TrainCo
         },
         precision: shiro::config::PrecisionConfig {
             weights: "fp32".to_string(),
-            autocast: "bf16".to_string(),
+            autocast: "fp32".to_string(),
         },
     }
 }
@@ -1079,4 +1079,5 @@ fn packed_run_carries_a_full_row_per_step() {
         let _ = std::fs::remove_dir_all(d);
     }
 }
+
 

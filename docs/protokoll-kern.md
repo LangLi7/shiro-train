@@ -12438,3 +12438,32 @@ Antwort- und Weg-byte-genau-Spalte sind unberührt — sie vergleichen Bytes und
 haben diese Metrik nie benutzt.
 
 **Entscheidung:** kein Checkpoint, kein Training, keine Kosten.
+
+## Runde 8 (25.11.2026) — Zwei stille Testlücken geschlossen, ein neuer Befund
+
+**Logik-Generator: der Test widersprach dem Code.** `train_and_val_splits_are_disjoint_on_disk`
+verlangte 200 **verschiedene** Datensätze. Der Generator sagt das ausdrücklich
+**nicht** zu: er garantiert „kein Duplikat innerhalb der letzten
+`recent_window` Datensätze" und weist ältere Wiederholungen als `duplicates` und
+`distinct` im Bericht aus (Begründung im Code: für kleine Kategorien wäre eine
+härtere Zusage gelogen). Der Test prüft jetzt den **echten Vertrag** — Fenster,
+`distinct`, `records` — statt eines Versprechens, das niemand gibt.
+
+**Dabei kam ein zweiter Fehlschlag zum Vorschein**, der vorher hinter der
+Dubletten-Zeile verborgen lag: der Antwortanteil in `val/propositional` war
+0,33. Bei 200 Datensätzen bleiben dort nur wenige Fälle; 3 von 9 sind kein
+Ungleichgewicht. Die Prüfung gilt jetzt erst ab 20 Fällen (dieselbe Schwelle,
+die `agent.rs` als `MIN_FAELLE` benutzt).
+
+**Messkette: die Fixture war älter als das Produkt.** Drei Tests schrieben
+`autocast = "bf16"`, was `config.rs` seit Runde 334 bewusst ablehnt (Burn 0.22
+hat keinen Autocast). Auf `fp32` umgestellt: 3 → 4 von 6 Tests grün.
+
+**Der neue Befund: das Fortsetzen ist nicht bitgenau.** Mit lauffähiger
+Fixture zeigt `real_run_resumes_to_the_same_result` eine Abweichung von
+**1,1 · 10⁻⁵** (Loss 1,2533666 statt 1,2533776). Das widerspricht der Zusage
+D-023 („bitgenaues Resume innerhalb eines Backends"). Ob das eine Toleranz
+rechtfertigt oder ein echter Fehler ist, ist **offen** — es braucht einen Lauf
+mit festen Threads gegen einen mit variabler Threadzahl.
+
+**Entscheidung:** kein Checkpoint, kein Training, keine Kosten.

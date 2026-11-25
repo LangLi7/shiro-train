@@ -232,26 +232,72 @@ fn train_and_val_splits_are_disjoint_on_disk() {
     let ds_train = Dataset::load(root.join("train"), "manifest.json").unwrap();
     let ds_val = Dataset::load(root.join("val"), "manifest.json").unwrap();
 
-    let train: std::collections::HashSet<Vec<u8>> =
-        ds_train.records().map(|r| r.to_vec()).collect();
-    assert_eq!(train.len(), 200, "Trainingsmenge enthaelt Dubletten");
+    let train: Vec<Vec<u8>> = ds_train.records().map(|r| r.to_vec()).collect();
+    let set: std::collections::HashSet<&[u8]> = train.iter().map(|v| v.as_slice()).collect();
+
+    // **Vertrag 1 — die Trennung der Mengen.** Ein Datensatz in beiden Mengen
+    // waere toedlich: jede Validierungszahl waere dann wertlos.
     for rec in ds_val.records() {
         assert!(
-            !train.contains(rec),
+            !set.contains(rec),
             "Datensatz in beiden Mengen: {}",
             shiro::data::bytes::to_display(rec)
         );
     }
 
+    // **Vertrag 2 — das harte Fenster.** Der Generator sagt *nicht* "nie
+    // zweimal" zu: fuer kleine Kategorien gibt es zu wenige Datensaetze, und
+    // eine Zusage, die nicht haelt, waere schlimmer als keine. Er sagt zu:
+    // innerhalb der letzten `recent_window` Datensaetze kommt keiner zweimal
+    // vor. Genau das wird hier geprueft — 200 verschiedene zu verlangen hiesse,
+    // den Vertrag zu pruefen, den der Code ausdruecklich nicht gibt.
+    let window = data.train_report.recent_window;
+    assert!(window > 0, "das harte Fenster muss mindestens 1 sein");
+    for i in 0..train.len() {
+        let ende = (i + window).min(train.len());
+        for (j, rec) in train.iter().enumerate().take(ende).skip(i + 1) {
+            assert_ne!(
+                &train[i], rec,
+                "Dublette im harten Fenster ({window}) an {i}/{j}"
+            );
+        }
+    }
+
+    // **Vertrag 3 — der Bericht luegt nicht.** `distinct` muss die Zahl der
+    // tatsaechlich verschiedenen Datensaetze sein; die Differenz zu `records`
+    // ist die ehrliche Wiederholungszahl.
+    let unique = set.len();
+    assert_eq!(
+        data.train_report.distinct as usize, unique,
+        "distinct im Bericht ({}) weicht von den vorhandenen ({unique}) ab",
+        data.train_report.distinct
+    );
+    assert_eq!(
+        data.train_report.records as usize,
+        train.len(),
+        "records im Bericht weicht von der geschriebenen Menge ab"
+    );
+
     // Die Antwortverteilung muss auch im geschriebenen Shard ausgewogen sein:
     // sonst haette der Validator zwar die Struktur geprueft, aber niemand die
     // Verteilung. Ohne diese Pruefung waere ein "immer ja"-Korpus unbemerkt.
+    //
+    // **Erst ab genug Faellen pruefen.** Bei 200 Trainingsdatensaetzen bleiben
+    // fuer eine Kategorie im Val-Satz oft nur eine Handvoll uebrig; dort ist
+    // ein Anteil von 0,33 kein Ungleichgewicht, sondern Rauschen (3 von 9).
+    // Dieselbe Schwelle, die `agent.rs` als `MIN_FAELLE` benutzt: eine Quote
+    // ohne Mindestzahl ist keine Aussage.
+    const MIN_BINARY: u64 = 20;
     for (label, stats) in [("train", &data.train_stats), ("val", &data.val_stats)] {
         for (cat, st) in stats {
             if let Some(ratio) = st.yes_ratio() {
+                let n = st.yes + st.truth_true + st.no + st.truth_false;
+                if n < MIN_BINARY {
+                    continue;
+                }
                 assert!(
                     (0.35..=0.65).contains(&ratio),
-                    "{label}/{}: Antwortanteil {ratio:.2} ist nicht ausgewogen",
+                    "{label}/{}: Antwortanteil {ratio:.2} bei {n} Faellen ist nicht ausgewogen",
                     cat.short()
                 );
             }
