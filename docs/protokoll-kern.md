@@ -12496,3 +12496,29 @@ Auswahl hängt an etwas, das noch nicht identifiziert ist.
 **Stand:** 5 von 6 Tests grün, einer ausgesetzt, einer rot (Resume).
 
 **Entscheidung:** kein Checkpoint, kein Training, keine Kosten.
+
+## Runde 10 (25.11.2026) — Die Streuung sitzt im Mehrschritt-Pfad, nicht im Fortsetzen
+
+**Gemessen.** Fünf Wiederholungen von `real_run_resumes_to_the_same_result`:
+3 grün, 2 rot — und die beiden Fehlschläge zeigen **dieselben zwei Werte in
+beiden Richtungen** (1,2533666 / 1,2533776). Auch ein einzelner Lauf ohne
+Fortsetzen landet mal auf dem einen, mal auf dem anderen Wert.
+
+**Zwei Erklärungen geprüft und verworfen:** feste Threadzahl
+(`RAYON_NUM_THREADS=1`) und erzwungene CPU (`SHIRO_BACKEND=cpu`) ändern an der
+Zweipoligkeit nichts.
+
+**Der eingrenzende Test:** ein Lauf mit **einem** Schritt, viermal gestartet —
+`5.7173 | 5.7173 | 5.7173 | 5.7173`. **Ein Schritt ist deterministisch.** Die
+Streuung entsteht also erst über mehrere Schritte; der Verdacht fällt auf den
+AdamW-Zustand und seine Bias-Korrektur über die Schrittnummer.
+
+**Folge für jede Auswertung:** Vergleiche über wenige Schritte sind belastbar;
+über viele tragen sie rund 10⁻⁵. **Ein Loss-Unterschied unter 10⁻⁴ ist kein
+Befund.** Das gehört ab jetzt in jede Runde.
+
+**Offen:** reiner Zehn-Schritt-Lauf zweimal — ist er schon zweipolig, liegt es
+am Optimierer, sonst am Zustands-Roundtrip. Kostet Sekunden.
+
+**Entscheidung:** kein Checkpoint, kein Training, keine Kosten. Details in
+`docs/research/2026-11-25-resume-streuung.md`.

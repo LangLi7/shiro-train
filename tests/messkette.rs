@@ -77,13 +77,13 @@ struct Run {
 /// Der Arbeitsordner ist das Projektverzeichnis, damit relative Pfade aus der
 /// Konfiguration (`data/sample`) genauso aufgeloest werden wie im echten Lauf.
 ///
-/// **Feste Threadzahl (Runde 9).** `RAYON_NUM_THREADS=1` ist kein Zufall: die
-/// Reduktionen in Softmax und Normierung summieren in der Reihenfolge, in der
-/// die Threads fertig werden. Bei variabler Threadzahl weicht derselbe Lauf um
-/// rund `1e-5` ab — gemessen: Loss 1,2533666 gegen 1,2533776 nach dem
-/// Fortsetzen. Das ist **kein** Fehler des Fortsetzens, sondern der
-/// Gleitkomma-Reihenfolge. Ein Reproduzierbarkeitstest, der die Threadzahl
-/// offen laesst, prueft die Maschine statt den Code.
+/// **Feste Threadzahl (Runde 9).** Die Reduktionen in Softmax und Normierung
+/// summieren in der Reihenfolge, in der die Threads fertig werden; eine offene
+/// Threadzahl macht den Test von der Maschine abhaengig. Sie ist hier
+/// festgenagelt, obwohl sie den Befund **nicht** erklaert: mit einem Thread
+/// blieb der Lauf zweipolig (1,2533666 / 1,2533776, in beiden Reihenfolgen),
+/// und die erzwungene CPU-Ausfuehrung aenderte daran nichts. Die Ursache ist
+/// damit weiterhin offen (siehe `docs/research/2026-11-25-resume-streuung.md`).
 fn shiro(args: &[&str]) -> Run {
     let out = ProcCommand::new(shiro_bin())
         .args(args)
@@ -1100,6 +1100,8 @@ fn packed_run_carries_a_full_row_per_step() {
         let _ = std::fs::remove_dir_all(d);
     }
 }
+
+
 
 
 
