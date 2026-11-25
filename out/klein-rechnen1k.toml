@@ -1,0 +1,52 @@
+# Der Wiederholungstest in klein: passt eine Rechenregel in ein 25M-Modell?
+#
+# Die registrierte Hypothese gilt dem 500M-Modell. Dieser Lauf ist die billige
+# Vorprobe: dieselben Daten (512 Aufgaben, jede mehrfach), dasselbe Ziel, nur
+# ein Viertel der Parameter. Er entscheidet nicht ueber einen Checkpoint, er
+# beantwortet eine Frage: entsteht bei Wiederholung ueberhaupt eine Antwort,
+# die nicht aus dem Training stammt?
+#
+# Bei 512 Datensaetzen und 8 Datensaetzen je Schritt sieht das Modell den
+# Korpus in 1000 Schritten etwa 15-mal. Das ist die Groessenordnung, die der
+# registrierte Lauf fuer das 500M-Modell vorsieht.
+
+[run]
+name = "klein-rechnen1k"
+seed = 1337
+steps = 1000
+log_every = 50
+checkpoint_every = 500
+output_dir = "out/klein-rechnen1k/ckpt"
+log_dir = "out/klein-rechnen1k/logs"
+
+[data]
+dir = "data/rechnen-v1/train"
+manifest = "manifest.json"
+batch_size = 2
+seq_len = 512
+shuffle = true
+pack = true
+
+[model]
+name = "shiro-25m"
+d_model = 512
+n_layers = 8
+n_heads = 8
+d_ff = 1280
+vocab_size = 256
+max_seq_len = 512
+rope_theta = 10000.0
+rms_norm_eps = 1e-5
+tie_embeddings = false
+dropout = 0.0
+
+[optim]
+lr = 0.0003
+weight_decay = 0.1
+grad_clip = 1.0
+warmup_steps = 50
+schedule = "cosine"
+
+[precision]
+weights = "fp32"
+autocast = "fp32"

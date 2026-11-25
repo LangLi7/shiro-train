@@ -12551,3 +12551,39 @@ Reduktionsreihenfolge feststeht. Unter paralleler Last weicht derselbe Lauf um
 fester Reduktionsreihenfolge. Die zweite Bedingung fehlte.
 
 **Entscheidung:** kein Checkpoint, kein Training, keine Kosten.
+
+## Runde 12 (25.11.2026) — ERSTER WERT ÜBER NULL: Wiederholung wirkt (0 % → 10 %)
+
+**Vorprobe statt Warten.** Der bezahlte 500M-Lauf ist nicht freigegeben. Also
+lief derselbe Aufbau mit einem Viertel der Parameter (25M) lokal — 108 s,
+keine Kosten.
+
+**Aufbau:** `data/rechnen-v1/train` (512 Aufgaben), 25M, 1000 Schritte, batch
+2 × 512, lr 3e-4 cosine, Seed 1337. Loss 5,53 → 0,054.
+
+**Messung** (40 Antworten je Satz, m1, Baseline war 0/40):
+
+| Satz | Antwort | Weg byte-genau |
+|---|---|---|
+| `rechnen-v1/val` — bekannte Wörter, neue Zahlen | **4 / 40 = 10,0 %** | 7,5 % |
+| `rechnen-v1-para/val` — neue Zahlen **und** neue Wörter | **5 / 40 = 12,5 %** | 10,0 % |
+
+**Das ist die erste Zahl über null in dieser Sitzung**, und sie steht auf beiden
+Sätzen. Die Val-Aufgaben kommen im Training nicht vor (0 Überlappung, über die
+Shards geprüft) — was richtig beantwortet wird, ist übertragen, nicht abgerufen.
+
+**Drei Befunde:**
+1. Wiederholung wirkt: 512 Aufgaben, fünfzehnmal gesehen, tragen auf ungesehene
+   Zahlen. Der Dosis-Test mit 100 000 verschiedenen Aufgaben hatte dreimal 0 %
+   gezeigt.
+2. Der Wortlaut ist hier nicht die Wand: 12,5 gegen 10,0 % ist bei 40 Antworten
+   Rauschen. Am 500M-Modell kostete ein Wortlautwechsel 47 Punkte.
+3. Der Weg kommt mit (10 % Weg bei 12,5 % Antwort) — die Antwort entsteht über
+   eine Herleitung, nicht durch Raten.
+
+**Was es nicht heißt:** 10 % sind nicht 90 %; ein Checkpoint ist nicht
+entschieden; 40 Antworten tragen ±8 Punkte; der Loss von 0,054 ist zum Teil
+Auswendiglernen der 512 Trainingsaufgaben.
+
+**Entscheidung:** kein Checkpoint übernommen (Vorprobe, nicht der registrierte
+Lauf). Details in `docs/research/2026-11-25-klein-rechnen1k.md`.

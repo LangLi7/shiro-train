@@ -1,0 +1,55 @@
+# Baseline VOR dem Wiederholungstest: `rechnen-v1` Val.
+#
+# Die Aufgabe selbst ist nie im Training (0 % Überlappung, geprüft am 25.11.2026
+# über die Shards). Hier wird gemessen, was das Modell **vor** dem Lauf kann -
+# ohne diese Zahl ist ein Ergebnis von 0 % nach dem Lauf nicht von einem
+# Rückgang zu unterscheiden.
+#
+# Aufruf lokal:
+#   shiro eval --config configs/eval-rechnen-v1-val.toml --answers 40 \
+#     --answers-mode m1 --backend cuda \
+#     --checkpoint models/steps10500/steps10500-step10500.safetensors
+#
+# Modus m1 = der Weg wird frei erzeugt. m2 (Weg vorgegeben) ist Diagnose, nicht
+# Bewertung (docs/status.md, Dosis-Test).
+
+[run]
+name = "eval-klein-rechnen1k-val"
+seed = 1337
+steps = 1
+log_every = 1
+checkpoint_every = 1
+output_dir = "out/eval-rechnen-v1"
+log_dir = "out/eval-rechnen-v1"
+
+[data]
+dir = "data/rechnen-v1/val"
+manifest = "manifest.json"
+batch_size = 1
+seq_len = 512
+shuffle = false
+
+[model]
+name = "shiro-25m"
+d_model = 512
+n_layers = 8
+n_heads = 8
+d_ff = 1280
+vocab_size = 256
+max_seq_len = 512
+rope_theta = 10000.0
+rms_norm_eps = 1e-5
+tie_embeddings = false
+dropout = 0.0
+
+[optim]
+lr = 0.0003
+weight_decay = 0.1
+grad_clip = 1.0
+warmup_steps = 100
+schedule = "cosine"
+
+[precision]
+weights = "fp32"
+autocast = "fp32"
+
