@@ -14,12 +14,16 @@ default = ["cpu"]
 cpu = ["burn/flex", "burn/simd", "burn/rayon"]
 # GPU-Pfad: nur mit --features cuda baubar, braucht ein CUDA-faehiges Image (B5).
 cuda = ["burn/cuda"]
-# **Hinweis zu Kernel-Fusion (Runde 269, nicht aktiviert):**
-# Burn 0.22 startet je Tensor-Operation einen eigenen Kernel (~320 bei 32 Layern),
-# was die gemessenen 1,54 s/Schritt erklaert. Das offizielle `burn/fusion`-Feature
-# ist hier **nicht nutzbar**: es zieht `burn-remote 0.22.0`, das auf crates.io
-# nicht existiert (nur `0.22.0-pre.x`) - ein Upstream-Release-Defekt.
-# Ein Upgrade auf Burn >= 0.23 oder ein Patch waere eine eigene Runde.
+# **Kernel-Fusion ist bereits aktiv (berichtigt 25.11.2026, PB-6).**
+# Die fruehere Notiz hier war an beiden Stellen falsch:
+#   - `burn-core/fusion` zieht `dep:burn-fusion` und `burn-cuda?/fusion`, nicht
+#     `burn-remote`; burn-remote steht auch nicht in Cargo.lock.
+#   - `burn-cuda` hat `fusion` in seinen Default-Features, und
+#     `burn-core/cuda = ["burn-tensor/cuda", "dep:burn-cuda"]` zieht es damit
+#     automatisch. Im CUDA-Build ist Fusion also ohne eigenes Flag an.
+# Auch die Deutung war falsch: 320 Kernel-Starts kosten rund 1,6 ms, nicht 1,5 s.
+# Gemessen ist die Schrittzeit linear in den Token ohne Fixanteil; die A100
+# erreicht 62 % der FP32-Spitze. Belege: docs/research/2026-11-25-schrittzeit.md.
 # Modellablage auf dem HuggingFace Hub (`shiro hub pull|push`).
 # Bewusst NICHT im Standardbau: der Trainings- und Messpfad soll ohne
 # Netzwerk-Stack bauen, und ein Pod ohne HF-Bedarf soll ihn nicht mitschleppen.
