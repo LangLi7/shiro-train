@@ -12328,3 +12328,28 @@ Laufpaket mit Hypothese, Kosten und Abbruchkriterium liegt in
 `docs/research/2026-11-25-rechnen-v1-laufpaket.md`.
 
 **Offen:** Freigabe für den 0,55-$-Lauf (1000 Schritte, 26 min).
+
+## Runde 4 (25.11.2026) — Baseline für `rechnen-v1` vor dem Lauf gemessen
+
+**Warum ohne GPU-Miete:** Der Lauf ist nicht freigegeben. Was ohne Geld ging,
+ist die Ausgangslage — und sie fehlte: Es gab keine Eval-Config für
+`rechnen-v1`, ein bezahlter Lauf wäre nach dem Training nicht messbar gewesen.
+
+**Neu:** `configs/eval-rechnen-v1-val.toml` und `…-heldout.toml`, Modellwerte
+identisch zur Trainings-Config, Modus m1.
+
+**Gemessen** (`steps10500`, 40 Antworten, RTX 3060):
+
+| Satz | Antwort | Weg byte-genau | Weg „inhaltlich" |
+|---|---|---|---|
+| `rechnen-v1/val` | **0 / 40** | 0 / 40 | 8 / 40 |
+| `rechnen-v1/heldout` | **0 / 40** | 0 / 40 | 10 / 40 |
+
+**Ein Vorbehalt, der notiert gehört:** die Spalte „inhaltlich" ist eine
+Teilstring-Suche im Pfad. In den ausgegebenen Pfaden steht fremde Arithmetik
+(auf `5518 + 9628` folgt `Also ist 312 * 52 = 9628`). Für „prüfbarer Weg" zählt
+deshalb nur die byte-genaue Spalte, und die ist 0.
+
+**Entscheidung:** Kein Checkpoint, kein Training, keine Kosten. Der Lauf ist
+damit vollständig vorregistriert: Baseline 0 %, Hypothese Wiederholung,
+Abbruch bei 0 %.

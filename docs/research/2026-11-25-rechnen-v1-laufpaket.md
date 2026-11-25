@@ -58,6 +58,36 @@ gültige.
 1000 Schritte × 6 Beispiele = 6000 Beispiele = **11,7 Durchläufe** über die 512
 Aufgaben.
 
+## Die Baseline vor dem Lauf (gemessen am 25.11.2026)
+
+Checkpoint `models/steps10500/steps10500-step10500.safetensors` (der 73-%-Stand),
+Modus **m1**, 40 Antworten, lokal auf der RTX 3060.
+
+| Satz | Antwort richtig | Weg byte-genau | Weg „inhaltlich" |
+|---|---|---|---|
+| `rechnen-v1/val` | **0 / 40 (0,0 %)** | 0 / 40 (0,0 %) | 8 / 40 (20,0 %) |
+| `rechnen-v1/heldout` | **0 / 40 (0,0 %)** | 0 / 40 (0,0 %) | 10 / 40 (25,0 %) |
+
+Aufruf:
+
+```powershell
+shiro eval --config configs/eval-rechnen-v1-val.toml --answers 40 `
+  --answers-mode m1 --backend cuda `
+  --checkpoint models/steps10500/steps10500-step10500.safetensors
+```
+
+**Damit ist das Erfolgskriterium scharf:** Jede Antwort-EM über 0 % nach dem
+Lauf ist ein Signal; 0 % ist ein Gleichstand mit dem Vorzustand, keine
+Verbesserung.
+
+**Eine Einschränkung, die dazugehört:** Die Spalte „inhaltlich" zählt, ob die
+Referenzantwort als Zahlenfolge im erzeugten Pfad vorkommt. Sie ist eine
+Teilstring-Suche und **kein** Nachweis, dass das Ergebnis hergeleitet wurde —
+in den ausgegebenen Pfaden steht an dieser Stelle fremde Arithmetik
+(Beispiel: auf `5518 + 9628` antwortet das Modell `Also ist 312 * 52 = 9628`).
+Für die Bewertung des Auftrags („prüfbarer Weg") zählt deshalb **Weg
+byte-genau**, und der steht bei 0.
+
 ## Kosten und Abbruch
 
 1000 Schritte × 1,54 s ≈ **26 min** auf einer A100 ≈ **0,55 $**.
