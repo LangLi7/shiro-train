@@ -12414,3 +12414,27 @@ Regel ja, Transfer nein — ist ausdrücklich ein zulässiges Ergebnis und kein
 Grund zu wiederholen.
 
 **Entscheidung:** kein Checkpoint, kein Training, keine Kosten.
+
+## Runde 7 (25.11.2026) — Das Tor war zu grosszügig: „inhaltlich" fällt von 25 % auf 7,5 %
+
+**Der Befund.** Die inhaltliche Weg-Metrik (`path_result_correct`) verkettete
+**alle** Ziffern des erzeugten Pfades und suchte die Antwortziffern als
+Teilstring darin. Damit traf die Antwort `307` auch in `1307`, und `12` traf in
+der Kette `10257` (aus `10 + 2 - 5 = 7`). Das Tor zählte Zufallstreffer als
+Herleitung.
+
+**Die Korrektur.** `zahlen_runs` / `pfad_enthaelt_zahl` vergleichen jetzt ganze
+Zahlen: der Pfad wird in zusammenhängende Ziffernfolgen zerlegt, und eine davon
+muss exakt der Antwort entsprechen. Grenzfall-Test im Code (Antwort `307` gegen
+`1307` muss falsch sein).
+
+**Gemessen** (gleicher Checkpoint, `rechnen-v1/heldout`, 40 Antworten, m1):
+
+| Spalte | vorher | nachher |
+|---|---|---|
+| Weg „inhaltlich" | 10 (25,0 %) | **3 (7,5 %)** |
+
+Antwort- und Weg-byte-genau-Spalte sind unberührt — sie vergleichen Bytes und
+haben diese Metrik nie benutzt.
+
+**Entscheidung:** kein Checkpoint, kein Training, keine Kosten.

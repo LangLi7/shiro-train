@@ -117,12 +117,22 @@ Lauf ist ein Signal; 0 % ist ein Gleichstand mit dem Vorzustand, keine
 Verbesserung.
 
 **Eine Einschränkung, die dazugehört:** Die Spalte „inhaltlich" zählt, ob die
-Referenzantwort als Zahlenfolge im erzeugten Pfad vorkommt. Sie ist eine
-Teilstring-Suche und **kein** Nachweis, dass das Ergebnis hergeleitet wurde —
-in den ausgegebenen Pfaden steht an dieser Stelle fremde Arithmetik
-(Beispiel: auf `5518 + 9628` antwortet das Modell `Also ist 312 * 52 = 9628`).
-Für die Bewertung des Auftrags („prüfbarer Weg") zählt deshalb **Weg
-byte-genau**, und der steht bei 0.
+Referenzantwort als Zahlenfolge im erzeugten Pfad vorkommt. Sie war bis Runde 7
+eine Teilstring-Suche über **alle verketteten Ziffern** des Pfades und damit zu
+grosszügig: die Antwort `307` traf auch in `1307`, und `12` traf in der Kette
+`10257` (aus `10 + 2 - 5 = 7`).
+
+**Korrigiert (Runde 7):** Die Metrik vergleicht jetzt **ganze Zahlen** —
+zusammenhängende Ziffernfolgen, die exakt der Antwort entsprechen
+(`zahlen_runs` / `pfad_enthaelt_zahl` in `src/main.rs`, mit Grenzfall-Test).
+
+| Satz | „inhaltlich" vor der Korrektur | nach der Korrektur |
+|---|---|---|
+| `rechnen-v1/heldout`, 40 Antworten | 10 (25,0 %) | **3 (7,5 %)** |
+
+Die Antwort- und Weg-Spalten sind davon **nicht** betroffen — sie vergleichen
+Bytes und haben diese Metrik nie benutzt. Für die Bewertung des Auftrags zählt
+weiterhin nur **Weg byte-genau**, und der steht bei 0.
 
 ## Kosten und Abbruch
 

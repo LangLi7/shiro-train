@@ -21,6 +21,7 @@ use shiro::data::kontext;
 use shiro::data::manifest::{Manifest, ShardEntry, checksum_hex};
 use shiro::data::preflight;
 use shiro::data::quant;
+use shiro::data::rechnen;
 use shiro::data::semantics;
 use shiro::data::seq;
 use shiro::data::geschlossen;
@@ -105,6 +106,7 @@ fn real_main() -> Result<()> {
         } => cmd_preflight(&dir, &manifest, max_fremd),
         Command::GenerateAlgebra { opts } => cmd_generate_algebra(&opts),
         Command::GenerateZahl { opts } => cmd_generate_zahl(&opts),
+        Command::GenerateRechnen { opts } => cmd_generate_rechnen(&opts),
         Command::GenerateDetektiv { opts } => cmd_generate_detektiv(&opts),
         Command::GenerateBruch { opts } => cmd_generate_bruch(&opts),
         Command::GenerateProzent { opts } => cmd_generate_prozent(&opts),
@@ -468,6 +470,7 @@ fn cmd_generate_logic(opts: &cli::LogicGenOptions) -> Result<()> {
         category: opts.category,
         level: opts.level,
         min_chain: opts.min_chain,
+        max_digits: opts.max_digits,
     };
     let data = logic::generate(&gen_opts)?;
 
@@ -2070,6 +2073,33 @@ fn cmd_generate_zahl(opts: &cli::ZahlGenOptions) -> Result<()> {
         "Pruefen        : SHIRO_DATA={} shiro validate-data",
         train_dir.display()
     );
+    Ok(())
+}
+
+fn cmd_generate_rechnen(opts: &cli::RechnenGenOptions) -> Result<()> {
+    if !(1..=100).contains(&opts.val_percent) || !(1..=100).contains(&opts.heldout_percent) {
+        shiro::error::bail!("--val-percent und --heldout-percent muessen zwischen 1 und 100 liegen");
+    }
+    let split_count = |percent: usize| -> Result<usize> {
+        opts.records.checked_mul(percent)
+            .map(|n| (n / 100).max(1))
+            .ok_or_else(|| shiro::error::anyhow!("Split-Groesse laeuft ueber"))
+    };
+    let gen_opts = rechnen::Options {
+        records: opts.records,
+        val_records: split_count(opts.val_percent)?,
+        heldout_records: split_count(opts.heldout_percent)?,
+        seed: opts.seed,
+        max_operand: opts.max_operand,
+    };
+    let data = rechnen::generate(&gen_opts)?;
+    rechnen::write(&data, &opts.out_dir, opts.seed, opts.max_operand)?;
+    println!("Korpus       : Grundrechenarten (rechnen-v1)");
+    println!("Seed         : {}", opts.seed);
+    println!("Aufgaben     : {} Training, {} Val, {} Held-out", data.train.len(), data.val.len(), data.heldout.len());
+    println!("Operationen  : +, -, *, /; eindeutige Faelle, zufaellige Splits ohne Ueberlappung");
+    println!("Zahlenbereich: 1 bis {} (Division geht ohne Rest auf)", opts.max_operand);
+    println!("Ausgabe      : {}", opts.out_dir.display());
     Ok(())
 }
 
@@ -3723,6 +3753,42 @@ fn ziffernfolge(bytes: &[u8]) -> Vec<u8> {
         .collect()
 }
 
+/// Alle zusammenhaengenden Ziffernfolgen im Text — die **Zahlen** eines Pfades.
+///
+/// **Warum es das gibt (Runde 7).** `ziffernfolge` verkettet *alle* Ziffern
+/// eines Textes; die Grenzen zwischen Zahlen gehen dabei verloren. Fuer die
+/// Frage „kommt die Referenzantwort im Pfad vor" ist das falsch: die Antwort
+/// `307` traf damit auch in `1307`, und `12` traf in `10257` (`10 + 2 - 5 = 7`
+/// ergibt die Kette `10257`). Die inhaltliche Weg-Metrik hat solche Zufallstreffer
+/// mitgezaehlt.
+fn zahlen_runs(bytes: &[u8]) -> Vec<&[u8]> {
+    let mut out = Vec::new();
+    let mut start: Option<usize> = None;
+    for (i, b) in bytes.iter().enumerate() {
+        if b.is_ascii_digit() {
+            if start.is_none() {
+                start = Some(i);
+            }
+        } else if let Some(s) = start.take() {
+            out.push(&bytes[s..i]);
+        }
+    }
+    if let Some(s) = start {
+        out.push(&bytes[s..]);
+    }
+    out
+}
+
+/// Die Referenzantwort kommt als **eigene Zahl** im Pfad vor — nicht als
+/// Teilstring einer laengeren Zahl.
+fn pfad_enthaelt_zahl(pfad: &[u8], antwort: &[u8]) -> bool {
+    let soll = ziffernfolge(antwort);
+    if soll.is_empty() {
+        return false;
+    }
+    zahlen_runs(pfad).iter().any(|r| *r == soll.as_slice())
+}
+
 fn answers_prompt_end(rec: &[u8], mode: cli::AnswersMode) -> Option<usize> {
     let marker = match mode {
         cli::AnswersMode::M1 => shiro::data::bytes::B_THINK,
@@ -3879,17 +3945,19 @@ mod answers_mode_tests {
     #[test]
     fn ziffernfolge_findet_hergeleitetes_ergebnis() {
         let path = b" 1. Einer: 10 + 2 - 5 = 7, Entlehnung 1.";
-        let answer = b" 7 ";
-        let digits = ziffernfolge(answer);
-        assert_eq!(digits, b"7");
-        assert!(ziffernfolge(path)
-            .windows(digits.len())
-            .any(|w| w == digits.as_slice()));
-        // A wrong path does not contain the result digit sequence.
+        // Die Antwort steht als eigene Zahl im Pfad.
+        assert!(pfad_enthaelt_zahl(path, b" 7 "));
+        // ... aber eine falsche Zahl ist keine Herleitung.
         let wrong = b" 1. Einer: 10 + 2 - 5 = 9, Entlehnung 1.";
-        assert!(!ziffernfolge(wrong)
-            .windows(digits.len())
-            .any(|w| w == digits.as_slice()));
+        assert!(!pfad_enthaelt_zahl(wrong, b" 7 "));
+
+        // **Die Grenze zaehlt.** Genau hier war die alte Fassung falsch: sie
+        // verkettete alle Ziffern und fand "307" auch in "1307" und "12" in
+        // "10257" (aus `10 + 2 - 5 = 7`).
+        assert!(!pfad_enthaelt_zahl(b" 1. Einer: 1307", b" 307 "));
+        assert!(!pfad_enthaelt_zahl(b" 10 + 2 - 5 = 7", b" 12 "));
+        // Steht die Zahl allein, zaehlt sie.
+        assert!(pfad_enthaelt_zahl(b" 3. Also ist 307 das Ergebnis", b" 307 "));
     }
 
     /// m2 takes the answer directly from the continuation after the prompt.
@@ -4016,15 +4084,12 @@ pub fn answers_core(
                 if trim_ascii_bytes(&pfad_got) == trim_ascii_bytes(&soll_pfad) {
                     path_correct += 1;
                 }
-                // Inhaltliche Metrik (Runde 285): die Referenzantwort als
-                // Zahlenfolge muss im erzeugten Pfad vorkommen. Ein anderer
+                // Inhaltliche Metrik (Runde 285): die Referenzantwort muss als
+                // **eigene Zahl** im erzeugten Pfad vorkommen. Ein anderer
                 // Wortlaut mit demselben hergeleiteten Ergebnis zaehlt hier.
-                let soll_ziffern = ziffernfolge(&soll);
-                if !soll_ziffern.is_empty()
-                    && ziffernfolge(&pfad_got)
-                        .windows(soll_ziffern.len())
-                        .any(|w| w == soll_ziffern.as_slice())
-                {
+                // Seit Runde 7 mit Zahlgrenzen: die alte Fassung zaehlte auch
+                // Zufallstreffer als Herleitung (siehe `zahlen_runs`).
+                if pfad_enthaelt_zahl(&pfad_got, &soll) {
                     path_result_correct += 1;
                 }
             }
