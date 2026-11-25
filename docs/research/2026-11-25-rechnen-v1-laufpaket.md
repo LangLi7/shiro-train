@@ -67,6 +67,42 @@ Modus **m1**, 40 Antworten, lokal auf der RTX 3060.
 |---|---|---|---|
 | `rechnen-v1/val` | **0 / 40 (0,0 %)** | 0 / 40 (0,0 %) | 8 / 40 (20,0 %) |
 | `rechnen-v1/heldout` | **0 / 40 (0,0 %)** | 0 / 40 (0,0 %) | 10 / 40 (25,0 %) |
+| `rechnen-v1-para/val` | **0 / 40 (0,0 %)** | 0 / 40 (0,0 %) | 9 / 40 (22,5 %) |
+| `rechnen-v1-para/heldout` | **0 / 40 (0,0 %)** | 0 / 40 (0,0 %) | 10 / 40 (25,0 %) |
+
+### Der Wortlaut-Held-out — und ein Befund über den Korpus
+
+Beim Zählen der Formulierungen in den Shards kam heraus, dass **Train und Val
+drei von vier Anfangsphrasen teilen**:
+
+| Phrase | in `train` | in `val`/`heldout` |
+|---|---|---|
+| `Rechne: ` | 128 | 0 |
+| `Welches Ergebnis hat ` | 128 | 12–14 |
+| `Finde den Wert von ` | 128 | 12 |
+| `Wie viel ist ` | 128 | 12 |
+| `Berechne ` | **0** | 13–15 |
+
+Die Regel „Paraphrase-Formulierungen nie im Training" war damit nur **schwach**
+erfüllt: wer die Aufgabe in „Welches Ergebnis hat …" liest, liest eine
+Formulierung, die auch im Training stand.
+
+Deshalb gibt es seit dieser Runde einen zweiten Satz: `data/rechnen-v1-para/val`,
+erzeugt aus `rechnen-v1/val` mit `ARITH_REGELN`. Er benutzt vier Formulierungen,
+von denen **keine** im Training vorkommt (`Ermittle`, `Wie lautet das Ergebnis
+von`, `Bestimme den Wert von`, `Was macht`). Trennprüfung gegen
+`rechnen-v1/train` bestanden.
+
+**Damit beantwortet ein Lauf zwei Fragen:**
+
+1. **Bildet Wiederholung die Regel?** → `rechnen-v1/val` (bekannte Wörter,
+   ungesehene Zahlen).
+2. **Trägt sie über einen neuen Wortlaut?** → `rechnen-v1-para/val` (bekannte
+   Zahlen, ungesehene Wörter).
+
+Die Baselines für alle vier Sätze stehen bei 0. Jedes Ergebnis über 0 ist eine
+Änderung.
+
 
 Aufruf:
 
@@ -92,10 +128,16 @@ byte-genau**, und der steht bei 0.
 
 1000 Schritte × 1,54 s ≈ **26 min** auf einer A100 ≈ **0,55 $**.
 
-- **Erfolg:** Antwort-EM > 0 % auf `val`/`heldout` **und** auf dem Blindtest,
-  Weg-EM (Modus m1, Weg frei) ebenfalls > 0 %. Ziel > 20 %.
-- **Widerlegung:** 0 % wie `gross16k`, oder die geschützte Fähigkeit fällt unter
-  70 % (alter Heldout).
+- **Erfolg (Regel gebildet):** Antwort-EM > 0 % auf `rechnen-v1/val` **und**
+  Weg-EM (m1, Weg frei) > 0 %. Ziel > 20 %.
+- **Erfolg (Wortlaut transferiert):** Antwort-EM > 0 % auf
+  `rechnen-v1-para/val`, dessen vier Formulierungen nie im Training standen.
+- **Teilerfolg, ausdrücklich zulässig:** Regel auf bekannten Wörtern gebildet,
+  aber 0 % auf dem neuen Wortlaut. Dann ist die Regel da und die
+  Formulierungsbindung bleibt — das wäre ein neuer, klar benannter Befund und
+  **kein** Grund, den Lauf zu wiederholen.
+- **Widerlegung:** 0 % auf beiden Sätzen wie `gross16k`, oder die geschützte
+  Fähigkeit fällt unter 70 % (alter Heldout).
 - **Bei Erfolg:** derselbe Aufbau mit 5000 Schritten; erst dann ist über eine
   Übernahme zu entscheiden.
 

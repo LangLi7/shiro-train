@@ -12389,3 +12389,28 @@ Prozentpunkte), nur Arithmetik, Ersetzung statt Neudichtung.
 
 **Entscheidung:** kein Checkpoint, kein Training, keine Kosten. Details in
 `docs/research/2026-11-25-paraphrase-transfer.md`.
+
+## Runde 6 (25.11.2026) — Der Lauf misst jetzt zwei Dinge statt einem
+
+**Der Befund, der das ausgelöst hat:** Beim Zählen der Anfangsphrasen in den
+Shards zeigte sich, dass `rechnen-v1/train` und `rechnen-v1/val` **drei von
+vier** Formulierungen teilen (`Welches Ergebnis hat`, `Finde den Wert von`,
+`Wie viel ist`). Nur `Rechne: ` (nur Training) und `Berechne ` (nur Val) waren
+getrennt. Die Regel „Paraphrase-Formulierungen nie im Training" war damit nur
+schwach erfüllt.
+
+**Neu:** `data/rechnen-v1-para/val` — dieselben Aufgaben wie `val`, aber in vier
+Formulierungen, die **keine** im Training vorkommt (`Ermittle`, `Wie lautet das
+Ergebnis von`, `Bestimme den Wert von`, `Was macht`). 51 von 51 umgeschrieben,
+Trennprüfung gegen `rechnen-v1/train` bestanden. Dazu
+`configs/eval-rechnen-v1-para-val.toml`.
+
+**Baseline auf allen vier Sätzen** (`steps10500`, 40 Antworten, m1): 0 / 40,
+0 / 40, 0 / 40, 0 / 40.
+
+**Damit beantwortet derselbe Lauf zwei Fragen:** Bildet Wiederholung die Regel
+(`val`)? Trägt sie über einen neuen Wortlaut (`para-val`)? Ein Teilerfolg —
+Regel ja, Transfer nein — ist ausdrücklich ein zulässiges Ergebnis und kein
+Grund zu wiederholen.
+
+**Entscheidung:** kein Checkpoint, kein Training, keine Kosten.
