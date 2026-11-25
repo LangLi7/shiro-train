@@ -94,17 +94,34 @@ Ergebnis oder eine echte Abhängigkeitskette), und das Ergebnis muss gegen die
 Spitzenleistung der Karte geprüft werden, bevor man es glaubt. 744 TFLOPS
 waren der Hinweis, nicht das Ergebnis.
 
-## Was das für den Auftrag bedeutet
+## Nachtrag: die Zeit sitzt im ersten Schritt, nicht im Modellbau
 
-Der Kaltstart ist **nicht** durch die Gewichtsinitialisierung erklärt, und die
-Empfehlung „Gewichte auf dem Gerät erzeugen" würde die gemessenen 14 s
-(bestenfalls) verkürzen, nicht 140 s.
+Der Logger schreibt seit `logging.rs` je Ereignis `t_ms` (Millisekunden seit dem
+Anlegen des Loggers). Der Logger entsteht **vor** dem Modellbau, `run_start`
+aber **danach** — damit trennt die Datei die drei Phasen selbst. Ausgewertet mit
+`scripts/stepbench.py`:
 
-Die offene Frage ist jetzt eine andere und kleinere: **Was kostet ein frischer
-Container auf dem Pod bis zum ersten Schritt, und wovon hängt es ab?** Das ist
-eine Messung auf dem Pod (zwei Starts, einmal kalt, einmal mit warmem Cache),
-kostet wenige Minuten A100-Zeit und braucht eine Zustimmung.
+| Phase | 500M, 1 Schritt | 24M, 25 Schritte |
+|---|---|---|
+| Daten laden + Modell bauen (`run_start.t_ms`) | **0,5 s** | 0,1 s |
+| erster Schritt (`step 1 − run_start`) | **159,4 s** | 3,1 s |
+| Median ab Schritt 2 | 1,6 s | 1,4 s |
 
-Unberührt bleibt der eigentliche Kostentreiber: 1,54 s je Schritt bei 5000
-Schritten sind 2,1 h und rund 4,6 $ je Versuch. Der Kaltstart ist dagegen
-einmalig.
+**Der Modellbau ist es nicht.** 0,5 s für 509M Gewichte — die Zahl „90–140 s für
+die Initialisierung" beschreibt einen Vorgang, der eine halbe Sekunde dauert.
+
+Die 160 s liegen im **ersten Schritt**. Zwei Wiederholungen mit demselben
+Binary: 159,4 s und 156,4 s. Es ist also kein Aufwärmeffekt, der von selbst
+verschwindet, sondern eine feste, pro Prozess einmalige Arbeit im ersten
+Schritt — mit hoher Wahrscheinlichkeit die Kompilierung der CubeCL-Kernel für
+die vielen Matrixformen des Modells.
+
+**Was das ehrlich heißt:** Für einen Lauf mit 5000 Schritten sind 160 s rund
+zwei Prozent der Laufzeit. Der Kaltstart ist damit **kein** nennenswerter
+Kostenfaktor — die frühere Empfehlung, dafür die Gewichte auf dem Gerät zu
+erzeugen, hätte auf ein Problem von 0,5 s gezielt.
+
+**Was es für die Bewertung bedeutet:** Der verbleibende Kostentreiber ist
+unverändert die eingeschwungene Schrittzeit von 1,54 s. Sie ist in dieser Runde
+nicht gesenkt worden.
+

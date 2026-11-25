@@ -10,7 +10,7 @@
 
 use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
 
@@ -89,6 +89,8 @@ impl Event {
 pub struct JsonlLogger {
     path: PathBuf,
     writer: Option<BufWriter<std::fs::File>>,
+    /// Beginn des Laufs, fuer relative Zeitstempel je Ereignis.
+    start: Instant,
 }
 
 impl JsonlLogger {
@@ -107,6 +109,7 @@ impl JsonlLogger {
         Ok(Self {
             path,
             writer: Some(BufWriter::new(file)),
+            start: Instant::now(),
         })
     }
 
@@ -122,6 +125,7 @@ impl JsonlLogger {
         Ok(Self {
             path,
             writer: Some(BufWriter::new(file)),
+            start: Instant::now(),
         })
     }
 
@@ -133,8 +137,21 @@ impl JsonlLogger {
     ///
     /// Jede Zeile wird sofort geflusht. Ein abgebrochener Pod darf nicht die letzten
     /// Minuten Log kosten - die Datei ist die einzige Spur, die bleibt.
+    ///
+    /// Jedes Ereignis bekommt `t_ms`: Millisekunden seit dem Anlegen des Loggers.
+    /// **Warum.** Der Logger entsteht vor dem Modellbau, also liegen in derselben
+    /// Datei die Startphase (Gewichte, erster Kernel) und die Schritte danach. Ohne
+    /// diese Zahl liesse sich ein Kaltstart nur von aussen mit einer Stoppuhr messen,
+    /// und genau das hat in frueheren Runden zu falschen Zuordnungen gefuehrt
+    /// (docs/research/2026-11-25-kaltstart.md). Ein zusaetzliches Feld aendert das
+    /// Format nicht, es ergaenzt es.
     pub fn log(&mut self, event: &Event) -> Result<()> {
-        let mut line = serde_json::to_string(event)?;
+        let mut value = serde_json::to_value(event)?;
+        if let serde_json::Value::Object(map) = &mut value {
+            let t_ms = self.start.elapsed().as_secs_f64() * 1000.0;
+            map.insert("t_ms".to_string(), serde_json::json!(t_ms));
+        }
+        let mut line = serde_json::to_string(&value)?;
         line.push('\n');
         if let Some(w) = self.writer.as_mut() {
             w.write_all(line.as_bytes())?;
@@ -201,6 +218,10 @@ mod tests {
         for line in &lines {
             let v: serde_json::Value = serde_json::from_str(line).expect("jede Zeile ist JSON");
             assert!(v.get("event").is_some());
+            assert!(
+                v.get("t_ms").is_some(),
+                "jede Zeile braucht t_ms, sonst ist der Kaltstart nicht messbar"
+            );
         }
         assert_eq!(
             serde_json::from_str::<serde_json::Value>(lines[0]).unwrap()["event"],
@@ -266,3 +287,4 @@ mod tests {
         assert!(t > 1_577_836_800.0 && t < 4_102_444_800.0, "{t}");
     }
 }
+
