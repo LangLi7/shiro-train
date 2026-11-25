@@ -63,6 +63,7 @@ fn build_corpus(tag: &str, n: usize, seed: u64) -> (PathBuf, logic::Generated) {
         category: None,
         level: None,
         min_chain: None,
+        max_digits: None,
     })
     .expect("Korpus erzeugen");
 
@@ -273,6 +274,7 @@ fn min_chain_produces_measurably_longer_chains() {
         category: Some(Category::CategoryChain),
         level: Some(Level::Easy),
         min_chain: None,
+        max_digits: None,
     })
     .unwrap();
     let long = logic::generate(&Options {
@@ -282,6 +284,7 @@ fn min_chain_produces_measurably_longer_chains() {
         category: Some(Category::CategoryChain),
         level: Some(Level::Easy),
         min_chain: Some(10),
+        max_digits: None,
     })
     .unwrap();
 
@@ -318,3 +321,4 @@ fn min_chain_produces_measurably_longer_chains() {
     );
     let _ = std::fs::remove_dir_all(&root);
 }
+

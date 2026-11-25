@@ -769,6 +769,7 @@ fn real_train_config(data_dir: &Path, out_dir: &Path, log_dir: &Path) -> TrainCo
             seq_len: 16,
             shuffle: false,
             pack: false,
+            grad_accum: 1,
         },
         model: model_config(),
         optim: shiro::config::OptimConfig {
@@ -1078,3 +1079,4 @@ fn packed_run_carries_a_full_row_per_step() {
         let _ = std::fs::remove_dir_all(d);
     }
 }
+
