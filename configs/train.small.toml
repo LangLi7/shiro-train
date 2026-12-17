@@ -1,0 +1,55 @@
+# **Weg A: Modell passend zur Datenmenge (Runde 405).**
+#
+# Der 509M-Lauf ist widerlegt: 0 von 60 Treffern bei einer Schwelle von 12,22 %
+# (p = 0,0004). Die Ursache ist nicht die Architektur, sondern das Verhaeltnis von
+# Parametern zu Daten: 509 298 176 Parameter an 84 MB Korpus sind 0,165 Byte je
+# Parameter, die Faustregel verlangt rund 20.
+#
+# Dieses Modell ist **auf die vorhandenen Daten zugeschnitten**:
+#   d_model 320, 6 Schichten, 6 Koepfe, d_ff 896  ->  ~6,1M Parameter
+#   84 MB / 6,1M = 13,8 Byte je Parameter  ->  in der Groessenordnung der Faustregel
+#
+# Es soll zuerst die **Messkette** beweisen: Held-out, Weg-EM, Blindtest, Pruefungsordnung.
+# Ohne diesen Beweis ist bei einem grossen Modell nicht unterscheidbar, ob die Pipeline
+# oder das Modell versagt.
+
+[run]
+name = "klein-mix"
+seed = 20261120
+# Ein Durchlauf ueber den Korpus: 84 MB bei 12 x 1024 Byte je Schritt sind ~6 800 Schritte.
+steps = 7000
+log_every = 100
+checkpoint_every = 2000
+output_dir = "/workspace/ckpt-klein"
+log_dir = "/workspace/logs"
+
+[data]
+dir = "/workspace/korpus-mix/train"
+manifest = "manifest.json"
+batch_size = 12
+seq_len = 1024
+shuffle = false
+
+[model]
+name = "klein"
+d_model = 320
+n_layers = 6
+n_heads = 6
+d_ff = 896
+vocab_size = 256
+max_seq_len = 1024
+rope_theta = 10000.0
+rms_norm_eps = 1e-05
+tie_embeddings = true
+dropout = 0.0
+
+[optim]
+lr = 0.0006
+weight_decay = 0.1
+grad_clip = 1.0
+warmup_steps = 300
+schedule = "cosine"
+
+[precision]
+weights = "fp32"
+autocast = "fp32"

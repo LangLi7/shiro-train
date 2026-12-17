@@ -1,0 +1,51 @@
+# **Kontrollversuch: 25M statt 509M (Runde 407).**
+#
+# Gleicher Korpus (84 MB, korpus-mix), gleiche Schrittlaenge, gleiche Auswertung -
+# **ein** Faktor geaendert: die Modellgroesse.
+#
+#   d_model 512, 10 Schichten, 8 Koepfe, d_ff 1408  ->  ~25M Parameter
+#   84 MB / 25M = 3,4 Byte je Parameter (Faustregel 20, aber 40x besser als 509M)
+#
+# Hypothese VOR dem Lauf: Held-out-EM > 12,22 % in einer Epoche.
+# Tritt sie ein, war die Ueberparametrisierung die Ursache. Tritt sie nicht ein,
+# liegt es an Daten oder Trainingsverfahren.
+
+[run]
+name = "mittel-mix"
+seed = 20261121
+steps = 7000
+log_every = 100
+checkpoint_every = 1000
+output_dir = "/workspace/ckpt-mittel"
+log_dir = "/workspace/logs"
+
+[data]
+dir = "/workspace/korpus-mix/train"
+manifest = "manifest.json"
+batch_size = 12
+seq_len = 1024
+shuffle = false
+
+[model]
+name = "mittel"
+d_model = 512
+n_layers = 10
+n_heads = 8
+d_ff = 1408
+vocab_size = 256
+max_seq_len = 1024
+rope_theta = 10000.0
+rms_norm_eps = 1e-05
+tie_embeddings = true
+dropout = 0.0
+
+[optim]
+lr = 0.0006
+weight_decay = 0.1
+grad_clip = 1.0
+warmup_steps = 300
+schedule = "cosine"
+
+[precision]
+weights = "fp32"
+autocast = "fp32"

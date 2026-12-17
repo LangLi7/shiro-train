@@ -1,0 +1,56 @@
+# Runde 465: der Wiederholungstest.
+#
+# Der vorige Lauf (gross16k) zeigt, dass 100 000 verschiedene 5-stellige
+# Aufgaben kein Rechnen erzeugen: der Loss faellt, der Blindtest bleibt bei 0 %.
+#
+# Dieser Lauf dreht genau einen Faktor um: nicht mehr Daten, sondern weniger.
+# `rechnen-v1` hat 512 deduplizierte Aufgaben mit 4 Operationen und drei
+# Formulierungen. Bei 1000 Schritten x 6 Beispielen sieht das Modell jede
+# Aufgabe etwa zwoelfmal - oft genug, um eine Regel zu bilden, und zu oft, um
+# sie einzeln auswendig zu lernen (die Val- und Held-out-Saetze sind getrennt).
+#
+# Kosten: 1000 Schritte x 1,54 s = 26 min auf einer A100, etwa 0,55 $.
+
+[run]
+name = "rechnen1k"
+seed = 1337
+steps = 1000
+log_every = 50
+checkpoint_every = 500
+output_dir = "target-win/rechnen1k/ckpt"
+log_dir = "target-win/rechnen1k/logs"
+
+[data]
+dir = "data/rechnen-v1/train"
+manifest = "manifest.json"
+batch_size = 3
+seq_len = 1024
+# Bei 512 Aufgaben ist Durchmischen Pflicht, sonst sieht das Modell die
+# Operatoren blockweise und lernt die Reihenfolge statt die Regel.
+shuffle = true
+pack = true
+grad_accum = 2
+
+[model]
+name = "mix500"
+d_model = 1280
+n_layers = 32
+n_heads = 20
+d_ff = 2432
+vocab_size = 256
+max_seq_len = 1024
+rope_theta = 10000.0
+rms_norm_eps = 1e-5
+tie_embeddings = false
+dropout = 0.0
+
+[optim]
+lr = 0.0003
+weight_decay = 0.1
+grad_clip = 1.0
+warmup_steps = 50
+schedule = "cosine"
+
+[precision]
+weights = "fp32"
+autocast = "fp32"

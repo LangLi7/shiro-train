@@ -107,6 +107,7 @@ nicht entschieden ist.
 | [`07-self-scaffolding-vorschlag.md`](07-self-scaffolding-vorschlag.md) | Was unterscheidet Self-Scaffolding von RSI, wo steckt der Widerspruch im Format, und was ist am Scaffold-Abbau schon gemessen? | Begriffsabgrenzung, RL gegen Rejection Sampling, Laengenachse |
 | [`08-gewichtraum.md`](08-gewichtraum.md) | Wie viel Spielraum hat der Gewichtsraum, und kann ein trainiertes Netz diesen Spielraum nutzen? | eigene Rauschkurve (9 Stufen bis eps 0,4), 3 Bauformen, Rust-Plan `shiro weights` |
 | [`09-dream-mode.md`](09-dream-mode.md) | Was waere ein "Traummodus" — ein Modell, das Shiro selbst editiert — als Architektur, und was entscheidet darueber? | Vorschlag mit Pruefer-Anforderungen, die zwei fehlenden Messungen (E1/E2), 5 vorgeschlagene Kennungen |
+| [`10-edit-kopf-training.md`](10-edit-kopf-training.md) | Was traegt das Paper 2611.21885 fuer einen **trainierten** Edit-Kopf, und was nicht? | Bauform-Vergleich (Paper gegen Tensor-Kopf), Fehlerverteilung als Gegenstands-Pruefung, Plan mit E1/E2/E3 und Abbruchkriterium |
 
 ---
 
@@ -176,6 +177,10 @@ kollidiert mit keinem davon. Vergeben werden **`O-R1` … `O-R6`** (Abschnitt 6)
 | **O-R4** | **Der Feintuning-Katalog ist nicht gegen Micro gemessen.** Im Repo gibt es **Voll-Finetuning mit AdamW** und sonst nichts: kein LoRA, kein DPO, kein Prozess-Reward-Modell (Volltextsuche `src/` nach `lora` / `dpo` / `reward` — siehe `02` § 4). Alle Uebertragbarkeits-Urteile in `02` sind **Analysen**, keine Messungen. |
 | **O-R6** | **Wissenschaftliche Aufgabenfamilien sind keine der 13 Denk-Familien.** Reaktionsgleichungen ausgleichen, Stoechiometrie, Einheiten, Codon-Tabellen haben einen **exakten** Verifier und passen ohne Umbau ins Bewegungsraster — stehen aber in **keiner** Familienliste. Details: [`04-wissenschaftspapers-als-material.md`](04-wissenschaftspapers-als-material.md) § 5 und § 8. |
 | **O-R5** | **Der Denkweg wird nicht als Belohnung benutzt.** Jeder Datensatz traegt einen `<DENKWEG>` aus dem Solver — ein **Prozess**signal liegt also auf der Platte. Es wird heute **nur gelesen**, nie bewertet. Das ist **nicht** dasselbe wie `O-T12` (kein RL-Pfad im Code) — dort fehlt das Verfahren, hier fehlt die **Schrittbewertung**. |
+
+**Nachtrag 21.11.2026:** `O-R7`…`O-R10` sind in [`09-dream-mode.md`](09-dream-mode.md) § 8
+vorgeschlagen, `O-R11`…`O-R15` in [`10-edit-kopf-training.md`](10-edit-kopf-training.md) § 8.
+Keine davon steht im Register; sie sind Vorschlaege, keine vergebenen Nummern.
 
 ---
 

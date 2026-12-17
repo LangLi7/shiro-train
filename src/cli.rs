@@ -87,6 +87,10 @@ pub enum Command {
     GenerateZahl {
         opts: ZahlGenOptions,
     },
+    /// Reproduzierbarer, semantisch deduplizierter Grundrechenarten-Korpus.
+    GenerateRechnen {
+        opts: RechnenGenOptions,
+    },
     /// Korpus 'Detektivisches Denken' (Familie 8, `src/data/detektiv.rs`):
     /// Taeter, Widerspruch und 'nicht ableitbar' - erschoepfend geprueft.
     GenerateDetektiv {
@@ -377,6 +381,8 @@ pub struct LogicGenOptions {
     pub level: Option<crate::data::logic::Level>,
     /// Erzwingt lange Ketten (Extrapolationstest der Roadmap, 5.10).
     pub min_chain: Option<usize>,
+    /// Ueberschreibt die Stellenzahl von rithmetic (Laengengeneralisation).
+    pub max_digits: Option<u32>,
 }
 
 /// Optionen fuer `shiro data generate-semantics`.
@@ -600,6 +606,30 @@ pub struct ZahlGenOptions {
     pub seed: u64,
     /// Anteil der Validierungsmenge in Prozent der Trainingsmenge.
     pub val_percent: usize,
+}
+
+/// Optionen fuer `shiro data generate-rechnen`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RechnenGenOptions {
+    pub records: usize,
+    pub out_dir: PathBuf,
+    pub seed: u64,
+    pub val_percent: usize,
+    pub heldout_percent: usize,
+    pub max_operand: u32,
+}
+
+impl Default for RechnenGenOptions {
+    fn default() -> Self {
+        Self {
+            records: 50_000,
+            out_dir: PathBuf::from("data/rechnen-v1"),
+            seed: 424_242,
+            val_percent: 10,
+            heldout_percent: 10,
+            max_operand: 9_999,
+        }
+    }
 }
 
 impl Default for ZahlGenOptions {
@@ -840,6 +870,7 @@ impl Default for LogicGenOptions {
             category: None,
             level: None,
             min_chain: None,
+            max_digits: None,
         }
     }
 }
@@ -956,6 +987,7 @@ SUBKOMANDOS:
                           (Familie 7: Division mit Rest, ggT, Primzahltest,
                           Teilbarkeit, Modulo - Training und Held-out in
                           disjunkten Zahlenbaendern)
+    data generate-rechnen  deduplizierten Grundrechenarten-Korpus erzeugen
     data generate-detektiv  Korpus \"Detektivisches Denken\" erzeugen (Familie 8:
                           Taeter, Widerspruch, nicht ableitbar - erschoepfend
                           geprueft statt geraten)
@@ -1045,6 +1077,14 @@ OPTIONEN FUER data generate-zahl:
     --out <PFAD>          Zielordner (Standard: data/zahl)
     --seed <N>            Seed (Standard: 1337)
     --val-percent <P>     Anteil Validierung in Prozent (Standard: 10)
+
+OPTIONEN FUER data generate-rechnen:
+    --n <N>               Anzahl Trainingsfaelle (Standard: 50000)
+    --out <PFAD>          Zielordner (Standard: data/rechnen-v1)
+    --seed <N>            Seed (Standard: 424242)
+    --val-percent <P>     Anteil Validierung (Standard: 10)
+    --heldout-percent <P> Anteil Held-out (Standard: 10)
+    --max-operand <N>     Groesster Operand (Standard: 9999)
 
 OPTIONEN FUER data generate-detektiv:
     --n <N>               Anzahl Trainingsdatensaetze (Standard: 512)
@@ -1192,6 +1232,8 @@ pub fn parse(args: impl IntoIterator<Item = String>) -> Result<Args> {
     let mut iter = args.into_iter().peekable();
     let mut records: usize = 256;
     let mut logic: LogicGenOptions = LogicGenOptions::default();
+    let mut heldout_percent: usize = 10;
+    let mut max_operand: u32 = 9_999;
     let mut games: GamesGenOptions = GamesGenOptions::default();
     let mut out_dir: Option<PathBuf> = None;
     let mut ckpt: Option<PathBuf> = None;
@@ -1224,6 +1266,7 @@ pub fn parse(args: impl IntoIterator<Item = String>) -> Result<Args> {
     let mut preflight_dir: Option<PathBuf> = None;
     let mut want_algebra = false;
     let mut want_zahl = false;
+    let mut want_rechnen = false;
     let mut want_detektiv = false;
     let mut want_bruch = false;
     let mut want_prozent = false;
@@ -1328,6 +1371,11 @@ pub fn parse(args: impl IntoIterator<Item = String>) -> Result<Args> {
             }
             "generate-zahl" => {
                 want_zahl = true;
+                command_set = true;
+                saw_data = false;
+            }
+            "generate-rechnen" => {
+                want_rechnen = true;
                 command_set = true;
                 saw_data = false;
             }
@@ -1624,11 +1672,25 @@ pub fn parse(args: impl IntoIterator<Item = String>) -> Result<Args> {
                     .parse()
                     .map_err(|_| crate::error::anyhow!("--val-percent: {v} ist keine Zahl"))?;
             }
+            "--heldout-percent" => {
+                let v = take_value(&mut iter, "--heldout-percent")?;
+                heldout_percent = v.parse().map_err(|_| crate::error::anyhow!("--heldout-percent: {v} ist keine Zahl"))?;
+            }
+            "--max-operand" => {
+                let v = take_value(&mut iter, "--max-operand")?;
+                max_operand = v.parse().map_err(|_| crate::error::anyhow!("--max-operand: {v} ist keine Zahl"))?;
+            }
             "--min-chain" => {
                 let v = take_value(&mut iter, "--min-chain")?;
                 logic.min_chain = Some(
                     v.parse()
                         .map_err(|_| crate::error::anyhow!("--min-chain: {v} ist keine Zahl"))?,
+                );
+            }            "--max-digits" => {
+                let v = take_value(&mut iter, "--max-digits")?;
+                logic.max_digits = Some(
+                    v.parse()
+                        .map_err(|_| crate::error::anyhow!("--max-digits: {v} ist keine Zahl"))?,
                 );
             }
             "--category" => {
@@ -1756,6 +1818,7 @@ pub fn parse(args: impl IntoIterator<Item = String>) -> Result<Args> {
         want_games,
         want_algebra,
         want_zahl,
+        want_rechnen,
         want_detektiv,
         want_bruch,
         want_prozent,
@@ -1911,6 +1974,19 @@ pub fn parse(args: impl IntoIterator<Item = String>) -> Result<Args> {
                 out_dir: out_dir
                     .clone()
                     .unwrap_or_else(|| PathBuf::from("data/zahl")),
+            },
+        };
+    }
+
+    if want_rechnen {
+        out.command = Command::GenerateRechnen {
+            opts: RechnenGenOptions {
+                records: logic.records,
+                out_dir: out_dir.clone().unwrap_or_else(|| PathBuf::from("data/rechnen-v1")),
+                seed: logic.seed,
+                val_percent: logic.val_percent,
+                heldout_percent,
+                max_operand,
             },
         };
     }

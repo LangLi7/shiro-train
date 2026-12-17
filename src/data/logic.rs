@@ -414,6 +414,14 @@ pub struct Options {
     /// dient der Verlustkurve. Fuer den Extrapolationstest gibt man
     /// `--min-chain` groesser als je im Training.
     pub min_chain: Option<usize>,
+    /// Ueberschreibt die Stellenzahl von `CarryArithmetic` (Runde 365).
+    ///
+    /// Fuer den **Laengengeneralisationstest**: trainiere bis 5 Stellen, teste
+    /// mit 8-10. Ohne diesen Wert gilt die Stufe (`easy` 2, `medium` 3,
+    /// `hard` 5). Der erzeugte Denkweg bleibt derselbe - nur die Zahlen werden
+    /// laenger. Bricht das Modell dort ein, hat es Muster gelernt statt das
+    /// Verfahren.
+    pub max_digits: Option<u32>,
 }
 
 impl Default for Options {
@@ -425,6 +433,7 @@ impl Default for Options {
             category: None,
             level: None,
             min_chain: None,
+            max_digits: None,
         }
     }
 }
@@ -1772,23 +1781,45 @@ fn join_i64(v: &[i64]) -> String {
 /// Held-out-Aufgaben nicht dieselben Zahlen benutzen. Der Vorrat enthaelt jetzt
 /// auch die 0: gerade sie erzeugt Uebertraege ("7 + 5") und Entlehnungen
 /// ("10 - 3"), und die fuehrende Stelle wird ohnehin auf 1..9 gezogen.
-fn carry_arithmetic(rng: &mut Rng, pool: &Pool, level: Level) -> Result<GenRecord> {
-    let max_digits = match level {
-        Level::Easy => 2,
-        Level::Medium => 3,
-        // Fuenf Stellen: der Aufgabenraum waechst auf Milliarden, ohne den
-        // 1024-Byte-Kontext zu sprengen (Runde 362).
-        Level::Hard => 5,
-    };
+fn carry_arithmetic(
+    rng: &mut Rng,
+    pool: &Pool,
+    level: Level,
+    max_digits_override: Option<u32>,
+) -> Result<GenRecord> {
+    let max_digits: usize = max_digits_override
+        .map(|d| d as usize)
+        .unwrap_or(match level {
+            Level::Easy => 2,
+            Level::Medium => 3,
+            // Fuenf Stellen: der Aufgabenraum waechst auf Milliarden, ohne den
+            // 1024-Byte-Kontext zu sprengen (Runde 362).
+            Level::Hard => 5,
+        });
     // Alle drei Rechenarten, beide Faktoren gleich lang. `mul_trace` erzeugt je
     // Ziffer des zweiten Faktors ein Teilprodukt und eine Additionszeile; bei
     // fuenf mal fuenf Stellen sind das rund 400 Byte - der Kontext (1024)
     // traegt das. Eine fruehere Sperre war zu konservativ (Runde 362).
-    let op = *rng.pick(&['+', '-', '*']);
+    // Multiplikation nur bis sieben Stellen: acht Teilprodukte plus
+    // Additionszeile ueberschreiten den 1024-Byte-Kontext. Addition und
+    // Subtraktion tragen auch zehn Stellen (gemessen: 902 Byte).
+    let op = if max_digits > 7 {
+        *rng.pick(&['+', '-'])
+    } else {
+        *rng.pick(&['+', '-', '*'])
+    };
     // In `Hard` mindestens vier Stellen: sonst zieht der Generator auch
     // zwei- und dreistellige Aufgaben, die im alten Training stehen - der
     // Korpus ueberlappte dann zu ~10 % und der Test waere nicht sauber.
-    let min_digits = if level == Level::Hard { 4 } else { 2 };
+    // Bei ueberschriebener Stellenzahl zwei Stufen darunter, damit der
+    // Laengentest wirklich laengere Zahlen sieht als das Training.
+    let min_digits = if max_digits_override.is_some() {
+        max_digits.saturating_sub(2).max(2)
+    } else if level == Level::Hard {
+        4
+    } else {
+        2
+    };
 
     let mut chosen: Option<(u64, u64)> = None;
     for _ in 0..512 {
@@ -1856,13 +1887,14 @@ fn carry_arithmetic(rng: &mut Rng, pool: &Pool, level: Level) -> Result<GenRecor
 
     // Solver-Gegenprobe in Ganzzahlen - dieselbe Arithmetik, in der gerechnet
     // wurde. Kein Fliesskomma, damit die Referenz ueberall bitgleich ist.
-    let expect = match op {
-        '+' => a.checked_add(b),
-        '-' => a.checked_sub(b),
-        '*' => a.checked_mul(b),
+    // In `u128` gegengerechnet: zehnstellige Multiplikation uebersteigt `u64`.
+    let expect: u128 = match op {
+        '+' => a as u128 + b as u128,
+        '-' => (a as u128).checked_sub(b as u128)
+            .ok_or_else(|| crate::error::anyhow!("negatives Ergebnis bei {a} - {b}"))?,
+        '*' => a as u128 * b as u128,
         _ => unreachable!("nur die drei Rechenarten"),
-    }
-    .ok_or_else(|| crate::error::anyhow!("Ueberlauf bei {a} {op} {b}"))?;
+    };
     if expect.to_string() != answer {
         bail!("Solver-Widerspruch bei {a} {op} {b}: {expect} statt {answer}");
     }
@@ -1977,11 +2009,13 @@ fn sub_trace(a: u64, b: u64) -> Result<(Vec<String>, String)> {
 fn mul_trace(a: u64, b: u64) -> Result<(Vec<String>, String)> {
     let db = digit_vec(b);
     let mut trace = Vec::new();
-    let mut partials: Vec<u64> = Vec::new();
+    // `u128` statt `u64`: zehnstellig mal zehnstellig erreicht ~1e20 und
+    // laeuft sonst ueber (u64 endet bei ~1,8e19).
+    let mut partials: Vec<u128> = Vec::new();
     // b von hinten nach vorn: jede Ziffer erzeugt ein Teilprodukt.
     for (i, d) in db.iter().rev().enumerate() {
-        let p = a * d;
-        let shifted = p * 10u64.pow(i as u32);
+        let p = a as u128 * *d as u128;
+        let shifted = p * 10u128.pow(i as u32);
         if i == 0 {
             trace.push(format!("{a} mal {d} = {p}."));
         } else {
@@ -1991,7 +2025,7 @@ fn mul_trace(a: u64, b: u64) -> Result<(Vec<String>, String)> {
         }
         partials.push(shifted);
     }
-    let sum: u64 = partials.iter().sum();
+    let sum: u128 = partials.iter().sum();
     if partials.len() > 1 {
         trace.push(format!(
             "Teilprodukte addieren: {} = {sum}.",
@@ -2195,7 +2229,7 @@ fn generate_pool(
             continue;
         }
         let want_yes = bal.wants_yes_soon();
-        let rec = match build_one(rng, &pool, cat, level, want_yes, opts.min_chain)? {
+        let rec = match build_one(rng, &pool, cat, level, want_yes, opts.min_chain, opts.max_digits)? {
             Some(r) => r,
             // Kein passender Datensatz fuer diese Ziehung (etwa eine Folge, deren
             // Regel nicht eindeutig ist): neu ziehen, ohne die Balance zu belasten.
@@ -2303,6 +2337,7 @@ fn build_one(
     level: Level,
     want_yes: bool,
     min_chain: Option<usize>,
+    max_digits: Option<u32>,
 ) -> Result<Option<GenRecord>> {
     match cat {
         Category::CategoryChain => {
@@ -2318,7 +2353,7 @@ fn build_one(
         Category::PropositionalLogic => propositional_logic(rng, pool, level, want_yes).map(Some),
         Category::ConditionalRules => conditional_rules(rng, pool, level, want_yes).map(Some),
         Category::NumberSequence => number_sequence(rng, pool, level, want_yes).map(Some),
-        Category::CarryArithmetic => carry_arithmetic(rng, pool, level).map(Some),
+        Category::CarryArithmetic => carry_arithmetic(rng, pool, level, max_digits).map(Some),
     }
 }
 
@@ -2568,6 +2603,7 @@ mod tests {
                 category: Some(cat),
                 level: Some(level),
                 min_chain: None,
+                max_digits: None,
             })
             .unwrap();
             let r = &data.train_report;
@@ -2644,6 +2680,7 @@ mod tests {
                     category: Some(cat),
                     level: Some(level),
                     min_chain: None,
+                    max_digits: None,
                 })
                 .unwrap_or_else(|e| panic!("{}/{}: {e}", cat.short(), level.key()));
 
@@ -2671,6 +2708,7 @@ mod tests {
                 category: Some(cat),
                 level: Some(level),
                 min_chain: None,
+                max_digits: None,
                 val_percent: 0,
             });
             assert!(
@@ -2699,6 +2737,7 @@ mod tests {
             generate(&Options {
                 train_records: 10,
                 min_chain: Some(1),
+                max_digits: None,
                 ..Default::default()
             })
             .is_err(),
@@ -2719,6 +2758,7 @@ mod tests {
                 category: Some(Category::CategoryChain),
                 level: Some(level),
                 min_chain: None,
+                max_digits: None,
             })
             .unwrap();
             let st = data.train_stats.values().next().unwrap();
@@ -2740,6 +2780,7 @@ mod tests {
             category: Some(Category::CategoryChain),
             level: Some(Level::Medium),
             min_chain: Some(10),
+            max_digits: None,
         })
         .unwrap();
 
@@ -2897,6 +2938,7 @@ mod tests {
                 category: Some(Category::CarryArithmetic),
                 level: Some(level),
                 min_chain: None,
+                max_digits: None,
             })
             .unwrap();
             assert_eq!(data.train.len(), 150, "{}", level.key());
@@ -2969,6 +3011,7 @@ mod tests {
             category: Some(Category::CarryArithmetic),
             level: Some(Level::Hard),
             min_chain: None,
+            max_digits: None,
         })
         .unwrap();
         assert_eq!(data.train.len(), 300);
