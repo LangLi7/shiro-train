@@ -2,6 +2,8 @@
 /target
 # Windows-Builds: cargo test unter Windows mit CARGO_TARGET_DIR=target-win
 /target-win
+# Cross- und CUDA-Builds (target-linux, target-win-build, target-win-cuda): nur Artefakte
+/target-*
 
 # Ausgelieferte Modellordner: models/shiro-<groesse>-<version>/ entstehen per `shiro export`
 /models
@@ -32,3 +34,13 @@ __pycache__/
 *.bckpt
 *.tmp
 /data/agent
+
+# Mess- und Laufartefakte: liegen auf Hugging Face (ChangChi7/shiro-checkpoints
+# unter out/), nicht im Git. `out/` enthaelt nur Laeufe, keine Quellen.
+/out/
+/shiro-run.tar.gz
+/tmp_hf_move/
+
+# Protokolle und Einwegskripte
+*.log
+/tmp_hf_*.json
