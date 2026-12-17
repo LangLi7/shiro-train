@@ -15,7 +15,7 @@ Pods. Drei Orte, klar getrennt:
 
 | Ort | Was | Umfang |
 |---|---|---|
-| **Hugging Face** `ChangChi7/shiro-checkpoints` (privat) | Modellgewichte, Trainingsstaende, Messlaeufe (`out/`), Runpod-Spiegel (`runpod-volume/`) | 1028 Dateien, 63,05 GB |
+| **Hugging Face** `ChangChi7/shiro-checkpoints` (oeffentlich) | Modellgewichte, Trainingsstaende, Messlaeufe (`out/`), Runpod-Spiegel (`runpod-volume/`) | 1028 Dateien, 63,05 GB |
 | **Hugging Face** `ChangChi7/shiro-korpora` (dataset, oeffentlich) | Korpora, Datenformat (`DATENFORMAT.md`) | 730 Dateien, 3,22 GB |
 | **GitHub** `LangLi7/shiro-train` | Quellcode, Konfigurationen, Dokumentation, kleine Manifeste | Repo |
 | **Lokal** `D:\...\Shiro` | Arbeitsstand: Rust-Build, Arbeitskopien, `models/`, `out/`, `data/` | ~65 GB, davon ~40 GB Arbeitsdaten |
@@ -101,13 +101,13 @@ Alle sind wiederholbar: sie ueberspringen, was schon da ist, und loeschen nichts
 
 ## Offen
 
-- **`shiro-checkpoints` ist privat.** Privater Speicher kostet ab einem
-  Kontingent Geld, oeffentlicher nicht. Ein Umschalten auf oeffentlich spart
-  diese Kosten, ist aber eine Sichtbarkeitsentscheidung: Gewichte, Logs und
-  Trainingskonfiguration werden fuer jeden lesbar, und zurueckholen laesst sich
-  eine einmalige Veroeffentlichung nicht. `docs/modell-ablage-huggingface.md`
-  haelt die fruehere Linie fest ("kein oeffentliches, solange die Datenlage
-  ungeklaert ist") - die Entscheidung liegt beim Nutzer.
+- **`shiro-checkpoints` ist seit 17.12.2026 oeffentlich** (Entscheidung des
+  Nutzers, um die privaten Speicherkosten zu vermeiden). Damit sind Gewichte,
+  Trainingsstaende, Messlaeufe, Logs und Trainingskonfigurationen fuer jeden
+  lesbar. `docs/modell-ablage-huggingface.md` haelt die fruehere Linie fest
+  ("kein oeffentliches, solange die Datenlage ungeklaert ist"); sie ist damit
+  ueberholt. Zuruecknehmen laesst sich die Sichtbarkeit, eine einmalige
+  Veroeffentlichung aber nicht.
 - **Der lokale Arbeitsstand bleibt gross** (~40 GB in `models/`, `out/`, `data/`).
   Er ist gesichert, koennte also bis auf einen kleinen Rest weg - aber das ist
   eine Aufraeumfrage, keine Sicherungsfrage.
