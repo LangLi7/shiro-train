@@ -1,0 +1,2937 @@
+{
+ "quelle": "Runpod Global Volume 'shiro-projekt' (cmwoyonz5000007l2eazekkze), EUR-IS-1",
+ "abzug": "2026-12-17",
+ "volume_dateien": 728,
+ "volume_bytes": 22965227978,
+ "nicht_enthalten": {
+  "500m-gross16k/ckpt/gross16k-step012000.state": {
+   "sha256": "19d7cbf47b674e9a3721988cb3a0d90ea058e2d59691ba97c8b9c08144fa9392",
+   "gleich_wie": "gross16k-step012000.state",
+   "grund": "byte-identisch mit einer Datei im selben Repo (SHA-256 verglichen)"
+  },
+  "500m-10500/ckpt/steps10500-step010500.state": {
+   "sha256": "6348ec55d8ff5f6e7bb6a0d678647e2907e67c2fb9bf67af99bbcc5098775b3b",
+   "gleich_wie": "steps10500-step10500.state",
+   "grund": "byte-identisch mit einer Datei im selben Repo (SHA-256 verglichen)"
+  },
+  "500m-10500/ckpt/steps10500-step10500.safetensors": {
+   "sha256": "6dede9530092ca4b835e6d84aa9a07bd3509d277788ce34c7d114d8b58d02b68",
+   "gleich_wie": "steps10500-step10500.safetensors",
+   "grund": "byte-identisch mit einer Datei im selben Repo (SHA-256 verglichen)"
+  }
+ },
+ "eintraege": [
+  {
+   "path": "500m-10500/ckpt/steps10500-step010500.state",
+   "size": 6111578182
+  },
+  {
+   "path": "500m-10500/ckpt/steps10500-step10500.safetensors",
+   "size": 2037221000
+  },
+  {
+   "path": "500m-10500/logs/steps10500-1795323600.jsonl",
+   "size": 3145
+  },
+  {
+   "path": "500m-gross16k/ckpt/gross16k-step012000.state",
+   "size": 6111578182
+  },
+  {
+   "path": "500m-gross16k/ckpt/gross16k-step016000.state",
+   "size": 6111578182
+  },
+  {
+   "path": "500m-gross16k/ckpt/gross16k-step12000.safetensors",
+   "size": 0
+  },
+  {
+   "path": "500m-gross16k/ckpt/gross16k-step16000.safetensors",
+   "size": 2037221000
+  },
+  {
+   "path": "500m-gross16k/logs/gross16k-1795574773.jsonl",
+   "size": 5267
+  },
+  {
+   "path": "accum.toml",
+   "size": 632
+  },
+  {
+   "path": "bin/shiro",
+   "size": 138981800
+  },
+  {
+   "path": "blindtest-sauber/manifest.json",
+   "size": 452
+  },
+  {
+   "path": "blindtest-sauber/shard-0000.bin",
+   "size": 58586
+  },
+  {
+   "path": "blindtest/algebra-shard-0000.bin",
+   "size": 8641
+  },
+  {
+   "path": "blindtest/formel-shard-0000.bin",
+   "size": 9088
+  },
+  {
+   "path": "blindtest/kontext-shard-0000.bin",
+   "size": 7309
+  },
+  {
+   "path": "blindtest/logik-shard-0000.bin",
+   "size": 14762
+  },
+  {
+   "path": "blindtest/manifest.json",
+   "size": 4615
+  },
+  {
+   "path": "blindtest/quant-shard-0000.bin",
+   "size": 14344
+  },
+  {
+   "path": "blindtest/seq-shard-0000.bin",
+   "size": 7826
+  },
+  {
+   "path": "build.log",
+   "size": 18824
+  },
+  {
+   "path": "build.pid",
+   "size": 4
+  },
+  {
+   "path": "build2.log",
+   "size": 19456
+  },
+  {
+   "path": "cargo/bin/rustup",
+   "size": 0
+  },
+  {
+   "path": "ckpt/mix500-korpus-step001000.state.quittung",
+   "size": 258
+  },
+  {
+   "path": "ckpt/mix500-korpus-step1000.safetensors.quittung",
+   "size": 262
+  },
+  {
+   "path": "ckpt/mix500-korpus-step1250.safetensors.quittung",
+   "size": 195
+  },
+  {
+   "path": "ckpt/mix500-korpus-step1500.safetensors.quittung",
+   "size": 195
+  },
+  {
+   "path": "ckpt/mix500-korpus-step1750.safetensors.quittung",
+   "size": 195
+  },
+  {
+   "path": "corpus/manifest.json",
+   "size": 2692
+  },
+  {
+   "path": "corpus/merged-0000.bin",
+   "size": 1342089
+  },
+  {
+   "path": "corpus/merged-0001.bin",
+   "size": 1420120
+  },
+  {
+   "path": "corpus/merged-0002.bin",
+   "size": 1458060
+  },
+  {
+   "path": "corpus/merged-0003.bin",
+   "size": 1361219
+  },
+  {
+   "path": "corpus/merged-0004.bin",
+   "size": 1310292
+  },
+  {
+   "path": "corpus/merged-0005.bin",
+   "size": 834140
+  },
+  {
+   "path": "corpus/merged-0006.bin",
+   "size": 402714
+  },
+  {
+   "path": "corpus/merged-0007.bin",
+   "size": 504590
+  },
+  {
+   "path": "corpus/merged-0008.bin",
+   "size": 148054
+  },
+  {
+   "path": "corpus/merged-0009.bin",
+   "size": 299234
+  },
+  {
+   "path": "corpus/merged-0010.bin",
+   "size": 17937256
+  },
+  {
+   "path": "corpus/merged-0011.bin",
+   "size": 594148
+  },
+  {
+   "path": "data/gross-train/manifest.json",
+   "size": 523
+  },
+  {
+   "path": "data/gross-train/shard-0000.bin",
+   "size": 35615657
+  },
+  {
+   "path": "eval-gross.toml",
+   "size": 595
+  },
+  {
+   "path": "eval-logic-1000.log",
+   "size": 718
+  },
+  {
+   "path": "eval-logic.toml",
+   "size": 1934
+  },
+  {
+   "path": "eval-mittel.toml",
+   "size": 600
+  },
+  {
+   "path": "eval-mix.toml",
+   "size": 599
+  },
+  {
+   "path": "eval-train-1000.log",
+   "size": 2730
+  },
+  {
+   "path": "eval-train.toml",
+   "size": 1927
+  },
+  {
+   "path": "gross1000.toml",
+   "size": 659
+  },
+  {
+   "path": "gross16k.toml",
+   "size": 658
+  },
+  {
+   "path": "kopie.log",
+   "size": 0
+  },
+  {
+   "path": "korpus-17/algebra/train/manifest.json",
+   "size": 1059
+  },
+  {
+   "path": "korpus-17/algebra/train/shard-0000.bin",
+   "size": 5479200
+  },
+  {
+   "path": "korpus-17/algebra/val/manifest.json",
+   "size": 1010
+  },
+  {
+   "path": "korpus-17/algebra/val/shard-0000.bin",
+   "size": 342062
+  },
+  {
+   "path": "korpus-17/folge/train/manifest.json",
+   "size": 408
+  },
+  {
+   "path": "korpus-17/folge/train/shard-0000.bin",
+   "size": 4407683
+  },
+  {
+   "path": "korpus-17/folge/val/manifest.json",
+   "size": 404
+  },
+  {
+   "path": "korpus-17/folge/val/shard-0000.bin",
+   "size": 188241
+  },
+  {
+   "path": "korpus-17/formel/train/manifest.json",
+   "size": 1173
+  },
+  {
+   "path": "korpus-17/formel/train/shard-0000.bin",
+   "size": 8938834
+  },
+  {
+   "path": "korpus-17/formel/val/manifest.json",
+   "size": 1148
+  },
+  {
+   "path": "korpus-17/formel/val/shard-0000.bin",
+   "size": 363427
+  },
+  {
+   "path": "korpus-17/geometrie/train/manifest.json",
+   "size": 411
+  },
+  {
+   "path": "korpus-17/geometrie/train/shard-0000.bin",
+   "size": 4438588
+  },
+  {
+   "path": "korpus-17/geometrie/val/manifest.json",
+   "size": 407
+  },
+  {
+   "path": "korpus-17/geometrie/val/shard-0000.bin",
+   "size": 209148
+  },
+  {
+   "path": "korpus-17/gleichung/train/manifest.json",
+   "size": 420
+  },
+  {
+   "path": "korpus-17/gleichung/train/shard-0000.bin",
+   "size": 3135183
+  },
+  {
+   "path": "korpus-17/gleichung/val/manifest.json",
+   "size": 416
+  },
+  {
+   "path": "korpus-17/gleichung/val/shard-0000.bin",
+   "size": 127867
+  },
+  {
+   "path": "korpus-17/kontext/train/manifest.json",
+   "size": 417
+  },
+  {
+   "path": "korpus-17/kontext/train/shard-0000.bin",
+   "size": 5010973
+  },
+  {
+   "path": "korpus-17/kontext/val/manifest.json",
+   "size": 413
+  },
+  {
+   "path": "korpus-17/kontext/val/shard-0000.bin",
+   "size": 211951
+  },
+  {
+   "path": "korpus-17/logic/train/manifest.json",
+   "size": 1249
+  },
+  {
+   "path": "korpus-17/logic/train/shard-0000.bin",
+   "size": 10755927
+  },
+  {
+   "path": "korpus-17/logic/val/manifest.json",
+   "size": 1210
+  },
+  {
+   "path": "korpus-17/logic/val/shard-0000.bin",
+   "size": 423535
+  },
+  {
+   "path": "korpus-17/potenzen/train/manifest.json",
+   "size": 422
+  },
+  {
+   "path": "korpus-17/potenzen/train/shard-0000.bin",
+   "size": 2673484
+  },
+  {
+   "path": "korpus-17/potenzen/val/manifest.json",
+   "size": 418
+  },
+  {
+   "path": "korpus-17/potenzen/val/shard-0000.bin",
+   "size": 121050
+  },
+  {
+   "path": "korpus-17/quant/jsonl/train.jsonl",
+   "size": 18340032
+  },
+  {
+   "path": "korpus-17/quant/jsonl/val.jsonl",
+   "size": 760000
+  },
+  {
+   "path": "korpus-17/quant/train/manifest.json",
+   "size": 1342
+  },
+  {
+   "path": "korpus-17/quant/train/shard-0000.bin",
+   "size": 14335646
+  },
+  {
+   "path": "korpus-17/quant/val/manifest.json",
+   "size": 1297
+  },
+  {
+   "path": "korpus-17/quant/val/shard-0000.bin",
+   "size": 600356
+  },
+  {
+   "path": "korpus-17/regel/train/manifest.json",
+   "size": 416
+  },
+  {
+   "path": "korpus-17/regel/train/shard-0000.bin",
+   "size": 2142118
+  },
+  {
+   "path": "korpus-17/regel/val/manifest.json",
+   "size": 412
+  },
+  {
+   "path": "korpus-17/regel/val/shard-0000.bin",
+   "size": 124624
+  },
+  {
+   "path": "korpus-17/seq/jsonl/train.jsonl",
+   "size": 11108309
+  },
+  {
+   "path": "korpus-17/seq/jsonl/val.jsonl",
+   "size": 474822
+  },
+  {
+   "path": "korpus-17/seq/train/manifest.json",
+   "size": 1363
+  },
+  {
+   "path": "korpus-17/seq/train/shard-0000.bin",
+   "size": 6749130
+  },
+  {
+   "path": "korpus-17/seq/val/manifest.json",
+   "size": 1332
+  },
+  {
+   "path": "korpus-17/seq/val/shard-0000.bin",
+   "size": 299273
+  },
+  {
+   "path": "korpus-final/algebra-shard-0000.bin",
+   "size": 0
+  },
+  {
+   "path": "korpus-gross/train/algebra-shard-0000.bin",
+   "size": 7316113
+  },
+  {
+   "path": "korpus-gross/train/formel-shard-0000.bin",
+   "size": 11912972
+  },
+  {
+   "path": "korpus-gross/train/kontext-shard-0000.bin",
+   "size": 6266662
+  },
+  {
+   "path": "korpus-gross/train/logik-shard-0000.bin",
+   "size": 21462851
+  },
+  {
+   "path": "korpus-gross/train/manifest.json",
+   "size": 5339
+  },
+  {
+   "path": "korpus-gross/train/quant-shard-0000.bin",
+   "size": 28671094
+  },
+  {
+   "path": "korpus-gross/train/seq-shard-0000.bin",
+   "size": 9006620
+  },
+  {
+   "path": "korpus-gross/val/algebra-shard-0000.bin",
+   "size": 1144120
+  },
+  {
+   "path": "korpus-gross/val/formel-shard-0000.bin",
+   "size": 1210193
+  },
+  {
+   "path": "korpus-gross/val/kontext-shard-0000.bin",
+   "size": 707556
+  },
+  {
+   "path": "korpus-gross/val/logik-shard-0000.bin",
+   "size": 2126137
+  },
+  {
+   "path": "korpus-gross/val/manifest.json",
+   "size": 5214
+  },
+  {
+   "path": "korpus-gross/val/quant-shard-0000.bin",
+   "size": 3041284
+  },
+  {
+   "path": "korpus-gross/val/seq-shard-0000.bin",
+   "size": 985551
+  },
+  {
+   "path": "korpus-mix/train/manifest.json",
+   "size": 26990
+  },
+  {
+   "path": "korpus-mix/train/r1-algebra-shard-0000.bin",
+   "size": 365973
+  },
+  {
+   "path": "korpus-mix/train/r1-formel-shard-0000.bin",
+   "size": 594413
+  },
+  {
+   "path": "korpus-mix/train/r1-kontext-shard-0000.bin",
+   "size": 281905
+  },
+  {
+   "path": "korpus-mix/train/r1-logik-shard-0000.bin",
+   "size": 1071578
+  },
+  {
+   "path": "korpus-mix/train/r1-quant-shard-0000.bin",
+   "size": 1417218
+  },
+  {
+   "path": "korpus-mix/train/r1-seq-shard-0000.bin",
+   "size": 449971
+  },
+  {
+   "path": "korpus-mix/train/r10-algebra-shard-0000.bin",
+   "size": 364131
+  },
+  {
+   "path": "korpus-mix/train/r10-formel-shard-0000.bin",
+   "size": 595810
+  },
+  {
+   "path": "korpus-mix/train/r10-kontext-shard-0000.bin",
+   "size": 281620
+  },
+  {
+   "path": "korpus-mix/train/r10-logik-shard-0000.bin",
+   "size": 1072647
+  },
+  {
+   "path": "korpus-mix/train/r10-quant-shard-0000.bin",
+   "size": 1411072
+  },
+  {
+   "path": "korpus-mix/train/r10-seq-shard-0000.bin",
+   "size": 450093
+  },
+  {
+   "path": "korpus-mix/train/r11-algebra-shard-0000.bin",
+   "size": 365365
+  },
+  {
+   "path": "korpus-mix/train/r11-formel-shard-0000.bin",
+   "size": 594654
+  },
+  {
+   "path": "korpus-mix/train/r11-kontext-shard-0000.bin",
+   "size": 282428
+  },
+  {
+   "path": "korpus-mix/train/r11-logik-shard-0000.bin",
+   "size": 1078369
+  },
+  {
+   "path": "korpus-mix/train/r11-quant-shard-0000.bin",
+   "size": 1416251
+  },
+  {
+   "path": "korpus-mix/train/r11-seq-shard-0000.bin",
+   "size": 449490
+  },
+  {
+   "path": "korpus-mix/train/r12-algebra-shard-0000.bin",
+   "size": 364439
+  },
+  {
+   "path": "korpus-mix/train/r12-formel-shard-0000.bin",
+   "size": 595900
+  },
+  {
+   "path": "korpus-mix/train/r12-kontext-shard-0000.bin",
+   "size": 281611
+  },
+  {
+   "path": "korpus-mix/train/r12-logik-shard-0000.bin",
+   "size": 1075160
+  },
+  {
+   "path": "korpus-mix/train/r12-quant-shard-0000.bin",
+   "size": 1408807
+  },
+  {
+   "path": "korpus-mix/train/r12-seq-shard-0000.bin",
+   "size": 449263
+  },
+  {
+   "path": "korpus-mix/train/r13-algebra-shard-0000.bin",
+   "size": 364935
+  },
+  {
+   "path": "korpus-mix/train/r13-formel-shard-0000.bin",
+   "size": 594230
+  },
+  {
+   "path": "korpus-mix/train/r13-kontext-shard-0000.bin",
+   "size": 282150
+  },
+  {
+   "path": "korpus-mix/train/r13-logik-shard-0000.bin",
+   "size": 1075233
+  },
+  {
+   "path": "korpus-mix/train/r13-quant-shard-0000.bin",
+   "size": 1411814
+  },
+  {
+   "path": "korpus-mix/train/r13-seq-shard-0000.bin",
+   "size": 449765
+  },
+  {
+   "path": "korpus-mix/train/r14-algebra-shard-0000.bin",
+   "size": 365749
+  },
+  {
+   "path": "korpus-mix/train/r14-formel-shard-0000.bin",
+   "size": 595761
+  },
+  {
+   "path": "korpus-mix/train/r14-kontext-shard-0000.bin",
+   "size": 281706
+  },
+  {
+   "path": "korpus-mix/train/r14-logik-shard-0000.bin",
+   "size": 1072395
+  },
+  {
+   "path": "korpus-mix/train/r14-quant-shard-0000.bin",
+   "size": 1407907
+  },
+  {
+   "path": "korpus-mix/train/r14-seq-shard-0000.bin",
+   "size": 449680
+  },
+  {
+   "path": "korpus-mix/train/r15-algebra-shard-0000.bin",
+   "size": 365134
+  },
+  {
+   "path": "korpus-mix/train/r15-formel-shard-0000.bin",
+   "size": 594714
+  },
+  {
+   "path": "korpus-mix/train/r15-kontext-shard-0000.bin",
+   "size": 282450
+  },
+  {
+   "path": "korpus-mix/train/r15-logik-shard-0000.bin",
+   "size": 1061425
+  },
+  {
+   "path": "korpus-mix/train/r15-quant-shard-0000.bin",
+   "size": 1406590
+  },
+  {
+   "path": "korpus-mix/train/r15-seq-shard-0000.bin",
+   "size": 448333
+  },
+  {
+   "path": "korpus-mix/train/r16-algebra-shard-0000.bin",
+   "size": 364969
+  },
+  {
+   "path": "korpus-mix/train/r16-formel-shard-0000.bin",
+   "size": 594082
+  },
+  {
+   "path": "korpus-mix/train/r16-kontext-shard-0000.bin",
+   "size": 282139
+  },
+  {
+   "path": "korpus-mix/train/r16-logik-shard-0000.bin",
+   "size": 1071372
+  },
+  {
+   "path": "korpus-mix/train/r16-quant-shard-0000.bin",
+   "size": 1410371
+  },
+  {
+   "path": "korpus-mix/train/r16-seq-shard-0000.bin",
+   "size": 449064
+  },
+  {
+   "path": "korpus-mix/train/r17-algebra-shard-0000.bin",
+   "size": 365214
+  },
+  {
+   "path": "korpus-mix/train/r17-formel-shard-0000.bin",
+   "size": 594291
+  },
+  {
+   "path": "korpus-mix/train/r17-kontext-shard-0000.bin",
+   "size": 282301
+  },
+  {
+   "path": "korpus-mix/train/r17-logik-shard-0000.bin",
+   "size": 1080414
+  },
+  {
+   "path": "korpus-mix/train/r17-quant-shard-0000.bin",
+   "size": 1410182
+  },
+  {
+   "path": "korpus-mix/train/r17-seq-shard-0000.bin",
+   "size": 449514
+  },
+  {
+   "path": "korpus-mix/train/r18-algebra-shard-0000.bin",
+   "size": 365389
+  },
+  {
+   "path": "korpus-mix/train/r18-formel-shard-0000.bin",
+   "size": 596614
+  },
+  {
+   "path": "korpus-mix/train/r18-kontext-shard-0000.bin",
+   "size": 281057
+  },
+  {
+   "path": "korpus-mix/train/r18-logik-shard-0000.bin",
+   "size": 1070086
+  },
+  {
+   "path": "korpus-mix/train/r18-quant-shard-0000.bin",
+   "size": 1418511
+  },
+  {
+   "path": "korpus-mix/train/r18-seq-shard-0000.bin",
+   "size": 448964
+  },
+  {
+   "path": "korpus-mix/train/r19-algebra-shard-0000.bin",
+   "size": 364102
+  },
+  {
+   "path": "korpus-mix/train/r19-formel-shard-0000.bin",
+   "size": 594974
+  },
+  {
+   "path": "korpus-mix/train/r19-kontext-shard-0000.bin",
+   "size": 281824
+  },
+  {
+   "path": "korpus-mix/train/r19-logik-shard-0000.bin",
+   "size": 1073107
+  },
+  {
+   "path": "korpus-mix/train/r19-quant-shard-0000.bin",
+   "size": 1412301
+  },
+  {
+   "path": "korpus-mix/train/r19-seq-shard-0000.bin",
+   "size": 448630
+  },
+  {
+   "path": "korpus-mix/train/r2-algebra-shard-0000.bin",
+   "size": 365004
+  },
+  {
+   "path": "korpus-mix/train/r2-formel-shard-0000.bin",
+   "size": 594893
+  },
+  {
+   "path": "korpus-mix/train/r2-kontext-shard-0000.bin",
+   "size": 281958
+  },
+  {
+   "path": "korpus-mix/train/r2-logik-shard-0000.bin",
+   "size": 1071430
+  },
+  {
+   "path": "korpus-mix/train/r2-quant-shard-0000.bin",
+   "size": 1413757
+  },
+  {
+   "path": "korpus-mix/train/r2-seq-shard-0000.bin",
+   "size": 449405
+  },
+  {
+   "path": "korpus-mix/train/r20-algebra-shard-0000.bin",
+   "size": 365050
+  },
+  {
+   "path": "korpus-mix/train/r20-formel-shard-0000.bin",
+   "size": 595311
+  },
+  {
+   "path": "korpus-mix/train/r20-kontext-shard-0000.bin",
+   "size": 281802
+  },
+  {
+   "path": "korpus-mix/train/r20-logik-shard-0000.bin",
+   "size": 1069173
+  },
+  {
+   "path": "korpus-mix/train/r20-quant-shard-0000.bin",
+   "size": 1412113
+  },
+  {
+   "path": "korpus-mix/train/r20-seq-shard-0000.bin",
+   "size": 448477
+  },
+  {
+   "path": "korpus-mix/train/r3-algebra-shard-0000.bin",
+   "size": 364118
+  },
+  {
+   "path": "korpus-mix/train/r3-formel-shard-0000.bin",
+   "size": 595294
+  },
+  {
+   "path": "korpus-mix/train/r3-kontext-shard-0000.bin",
+   "size": 282337
+  },
+  {
+   "path": "korpus-mix/train/r3-logik-shard-0000.bin",
+   "size": 1074564
+  },
+  {
+   "path": "korpus-mix/train/r3-quant-shard-0000.bin",
+   "size": 1416683
+  },
+  {
+   "path": "korpus-mix/train/r3-seq-shard-0000.bin",
+   "size": 448962
+  },
+  {
+   "path": "korpus-mix/train/r4-algebra-shard-0000.bin",
+   "size": 365754
+  },
+  {
+   "path": "korpus-mix/train/r4-formel-shard-0000.bin",
+   "size": 595132
+  },
+  {
+   "path": "korpus-mix/train/r4-kontext-shard-0000.bin",
+   "size": 282318
+  },
+  {
+   "path": "korpus-mix/train/r4-logik-shard-0000.bin",
+   "size": 1087319
+  },
+  {
+   "path": "korpus-mix/train/r4-quant-shard-0000.bin",
+   "size": 1410334
+  },
+  {
+   "path": "korpus-mix/train/r4-seq-shard-0000.bin",
+   "size": 449370
+  },
+  {
+   "path": "korpus-mix/train/r5-algebra-shard-0000.bin",
+   "size": 364448
+  },
+  {
+   "path": "korpus-mix/train/r5-formel-shard-0000.bin",
+   "size": 594917
+  },
+  {
+   "path": "korpus-mix/train/r5-kontext-shard-0000.bin",
+   "size": 281596
+  },
+  {
+   "path": "korpus-mix/train/r5-logik-shard-0000.bin",
+   "size": 1066974
+  },
+  {
+   "path": "korpus-mix/train/r5-quant-shard-0000.bin",
+   "size": 1407942
+  },
+  {
+   "path": "korpus-mix/train/r5-seq-shard-0000.bin",
+   "size": 449172
+  },
+  {
+   "path": "korpus-mix/train/r6-algebra-shard-0000.bin",
+   "size": 364955
+  },
+  {
+   "path": "korpus-mix/train/r6-formel-shard-0000.bin",
+   "size": 595462
+  },
+  {
+   "path": "korpus-mix/train/r6-kontext-shard-0000.bin",
+   "size": 282342
+  },
+  {
+   "path": "korpus-mix/train/r6-logik-shard-0000.bin",
+   "size": 1084046
+  },
+  {
+   "path": "korpus-mix/train/r6-quant-shard-0000.bin",
+   "size": 1405503
+  },
+  {
+   "path": "korpus-mix/train/r6-seq-shard-0000.bin",
+   "size": 449534
+  },
+  {
+   "path": "korpus-mix/train/r7-algebra-shard-0000.bin",
+   "size": 364775
+  },
+  {
+   "path": "korpus-mix/train/r7-formel-shard-0000.bin",
+   "size": 596150
+  },
+  {
+   "path": "korpus-mix/train/r7-kontext-shard-0000.bin",
+   "size": 282668
+  },
+  {
+   "path": "korpus-mix/train/r7-logik-shard-0000.bin",
+   "size": 1088982
+  },
+  {
+   "path": "korpus-mix/train/r7-quant-shard-0000.bin",
+   "size": 1402125
+  },
+  {
+   "path": "korpus-mix/train/r7-seq-shard-0000.bin",
+   "size": 448318
+  },
+  {
+   "path": "korpus-mix/train/r8-algebra-shard-0000.bin",
+   "size": 364895
+  },
+  {
+   "path": "korpus-mix/train/r8-formel-shard-0000.bin",
+   "size": 594568
+  },
+  {
+   "path": "korpus-mix/train/r8-kontext-shard-0000.bin",
+   "size": 282399
+  },
+  {
+   "path": "korpus-mix/train/r8-logik-shard-0000.bin",
+   "size": 1063457
+  },
+  {
+   "path": "korpus-mix/train/r8-quant-shard-0000.bin",
+   "size": 1401398
+  },
+  {
+   "path": "korpus-mix/train/r8-seq-shard-0000.bin",
+   "size": 448514
+  },
+  {
+   "path": "korpus-mix/train/r9-algebra-shard-0000.bin",
+   "size": 363965
+  },
+  {
+   "path": "korpus-mix/train/r9-formel-shard-0000.bin",
+   "size": 594418
+  },
+  {
+   "path": "korpus-mix/train/r9-kontext-shard-0000.bin",
+   "size": 281773
+  },
+  {
+   "path": "korpus-mix/train/r9-logik-shard-0000.bin",
+   "size": 1079530
+  },
+  {
+   "path": "korpus-mix/train/r9-quant-shard-0000.bin",
+   "size": 1412453
+  },
+  {
+   "path": "korpus-mix/train/r9-seq-shard-0000.bin",
+   "size": 449158
+  },
+  {
+   "path": "korpus-mix/val/manifest.json",
+   "size": 26520
+  },
+  {
+   "path": "korpus-mix/val/r1-algebra-shard-0000.bin",
+   "size": 57795
+  },
+  {
+   "path": "korpus-mix/val/r1-formel-shard-0000.bin",
+   "size": 60131
+  },
+  {
+   "path": "korpus-mix/val/r1-kontext-shard-0000.bin",
+   "size": 31991
+  },
+  {
+   "path": "korpus-mix/val/r1-logik-shard-0000.bin",
+   "size": 101187
+  },
+  {
+   "path": "korpus-mix/val/r1-quant-shard-0000.bin",
+   "size": 146769
+  },
+  {
+   "path": "korpus-mix/val/r1-seq-shard-0000.bin",
+   "size": 52183
+  },
+  {
+   "path": "korpus-mix/val/r10-algebra-shard-0000.bin",
+   "size": 56989
+  },
+  {
+   "path": "korpus-mix/val/r10-formel-shard-0000.bin",
+   "size": 60052
+  },
+  {
+   "path": "korpus-mix/val/r10-kontext-shard-0000.bin",
+   "size": 31910
+  },
+  {
+   "path": "korpus-mix/val/r10-logik-shard-0000.bin",
+   "size": 108576
+  },
+  {
+   "path": "korpus-mix/val/r10-quant-shard-0000.bin",
+   "size": 150635
+  },
+  {
+   "path": "korpus-mix/val/r10-seq-shard-0000.bin",
+   "size": 50912
+  },
+  {
+   "path": "korpus-mix/val/r11-algebra-shard-0000.bin",
+   "size": 57289
+  },
+  {
+   "path": "korpus-mix/val/r11-formel-shard-0000.bin",
+   "size": 61012
+  },
+  {
+   "path": "korpus-mix/val/r11-kontext-shard-0000.bin",
+   "size": 31794
+  },
+  {
+   "path": "korpus-mix/val/r11-logik-shard-0000.bin",
+   "size": 104164
+  },
+  {
+   "path": "korpus-mix/val/r11-quant-shard-0000.bin",
+   "size": 149758
+  },
+  {
+   "path": "korpus-mix/val/r11-seq-shard-0000.bin",
+   "size": 51635
+  },
+  {
+   "path": "korpus-mix/val/r12-algebra-shard-0000.bin",
+   "size": 57569
+  },
+  {
+   "path": "korpus-mix/val/r12-formel-shard-0000.bin",
+   "size": 60422
+  },
+  {
+   "path": "korpus-mix/val/r12-kontext-shard-0000.bin",
+   "size": 31763
+  },
+  {
+   "path": "korpus-mix/val/r12-logik-shard-0000.bin",
+   "size": 102909
+  },
+  {
+   "path": "korpus-mix/val/r12-quant-shard-0000.bin",
+   "size": 151341
+  },
+  {
+   "path": "korpus-mix/val/r12-seq-shard-0000.bin",
+   "size": 51957
+  },
+  {
+   "path": "korpus-mix/val/r13-algebra-shard-0000.bin",
+   "size": 57128
+  },
+  {
+   "path": "korpus-mix/val/r13-formel-shard-0000.bin",
+   "size": 60480
+  },
+  {
+   "path": "korpus-mix/val/r13-kontext-shard-0000.bin",
+   "size": 31885
+  },
+  {
+   "path": "korpus-mix/val/r13-logik-shard-0000.bin",
+   "size": 104720
+  },
+  {
+   "path": "korpus-mix/val/r13-quant-shard-0000.bin",
+   "size": 150368
+  },
+  {
+   "path": "korpus-mix/val/r13-seq-shard-0000.bin",
+   "size": 51929
+  },
+  {
+   "path": "korpus-mix/val/r14-algebra-shard-0000.bin",
+   "size": 57624
+  },
+  {
+   "path": "korpus-mix/val/r14-formel-shard-0000.bin",
+   "size": 61076
+  },
+  {
+   "path": "korpus-mix/val/r14-kontext-shard-0000.bin",
+   "size": 31834
+  },
+  {
+   "path": "korpus-mix/val/r14-logik-shard-0000.bin",
+   "size": 106269
+  },
+  {
+   "path": "korpus-mix/val/r14-quant-shard-0000.bin",
+   "size": 150716
+  },
+  {
+   "path": "korpus-mix/val/r14-seq-shard-0000.bin",
+   "size": 50996
+  },
+  {
+   "path": "korpus-mix/val/r15-algebra-shard-0000.bin",
+   "size": 57546
+  },
+  {
+   "path": "korpus-mix/val/r15-formel-shard-0000.bin",
+   "size": 60488
+  },
+  {
+   "path": "korpus-mix/val/r15-kontext-shard-0000.bin",
+   "size": 31919
+  },
+  {
+   "path": "korpus-mix/val/r15-logik-shard-0000.bin",
+   "size": 103204
+  },
+  {
+   "path": "korpus-mix/val/r15-quant-shard-0000.bin",
+   "size": 150265
+  },
+  {
+   "path": "korpus-mix/val/r15-seq-shard-0000.bin",
+   "size": 51141
+  },
+  {
+   "path": "korpus-mix/val/r16-algebra-shard-0000.bin",
+   "size": 57221
+  },
+  {
+   "path": "korpus-mix/val/r16-formel-shard-0000.bin",
+   "size": 60409
+  },
+  {
+   "path": "korpus-mix/val/r16-kontext-shard-0000.bin",
+   "size": 31819
+  },
+  {
+   "path": "korpus-mix/val/r16-logik-shard-0000.bin",
+   "size": 106543
+  },
+  {
+   "path": "korpus-mix/val/r16-quant-shard-0000.bin",
+   "size": 147834
+  },
+  {
+   "path": "korpus-mix/val/r16-seq-shard-0000.bin",
+   "size": 51388
+  },
+  {
+   "path": "korpus-mix/val/r17-algebra-shard-0000.bin",
+   "size": 57151
+  },
+  {
+   "path": "korpus-mix/val/r17-formel-shard-0000.bin",
+   "size": 60273
+  },
+  {
+   "path": "korpus-mix/val/r17-kontext-shard-0000.bin",
+   "size": 31975
+  },
+  {
+   "path": "korpus-mix/val/r17-logik-shard-0000.bin",
+   "size": 105001
+  },
+  {
+   "path": "korpus-mix/val/r17-quant-shard-0000.bin",
+   "size": 150360
+  },
+  {
+   "path": "korpus-mix/val/r17-seq-shard-0000.bin",
+   "size": 51206
+  },
+  {
+   "path": "korpus-mix/val/r18-algebra-shard-0000.bin",
+   "size": 57236
+  },
+  {
+   "path": "korpus-mix/val/r18-formel-shard-0000.bin",
+   "size": 60561
+  },
+  {
+   "path": "korpus-mix/val/r18-kontext-shard-0000.bin",
+   "size": 31915
+  },
+  {
+   "path": "korpus-mix/val/r18-logik-shard-0000.bin",
+   "size": 105772
+  },
+  {
+   "path": "korpus-mix/val/r18-quant-shard-0000.bin",
+   "size": 152972
+  },
+  {
+   "path": "korpus-mix/val/r18-seq-shard-0000.bin",
+   "size": 51198
+  },
+  {
+   "path": "korpus-mix/val/r19-algebra-shard-0000.bin",
+   "size": 57076
+  },
+  {
+   "path": "korpus-mix/val/r19-formel-shard-0000.bin",
+   "size": 60788
+  },
+  {
+   "path": "korpus-mix/val/r19-kontext-shard-0000.bin",
+   "size": 31958
+  },
+  {
+   "path": "korpus-mix/val/r19-logik-shard-0000.bin",
+   "size": 102685
+  },
+  {
+   "path": "korpus-mix/val/r19-quant-shard-0000.bin",
+   "size": 148834
+  },
+  {
+   "path": "korpus-mix/val/r19-seq-shard-0000.bin",
+   "size": 51283
+  },
+  {
+   "path": "korpus-mix/val/r2-algebra-shard-0000.bin",
+   "size": 57585
+  },
+  {
+   "path": "korpus-mix/val/r2-formel-shard-0000.bin",
+   "size": 60316
+  },
+  {
+   "path": "korpus-mix/val/r2-kontext-shard-0000.bin",
+   "size": 31645
+  },
+  {
+   "path": "korpus-mix/val/r2-logik-shard-0000.bin",
+   "size": 105040
+  },
+  {
+   "path": "korpus-mix/val/r2-quant-shard-0000.bin",
+   "size": 148636
+  },
+  {
+   "path": "korpus-mix/val/r2-seq-shard-0000.bin",
+   "size": 51632
+  },
+  {
+   "path": "korpus-mix/val/r20-algebra-shard-0000.bin",
+   "size": 56535
+  },
+  {
+   "path": "korpus-mix/val/r20-formel-shard-0000.bin",
+   "size": 60367
+  },
+  {
+   "path": "korpus-mix/val/r20-kontext-shard-0000.bin",
+   "size": 31875
+  },
+  {
+   "path": "korpus-mix/val/r20-logik-shard-0000.bin",
+   "size": 107467
+  },
+  {
+   "path": "korpus-mix/val/r20-quant-shard-0000.bin",
+   "size": 150980
+  },
+  {
+   "path": "korpus-mix/val/r20-seq-shard-0000.bin",
+   "size": 51418
+  },
+  {
+   "path": "korpus-mix/val/r3-algebra-shard-0000.bin",
+   "size": 57252
+  },
+  {
+   "path": "korpus-mix/val/r3-formel-shard-0000.bin",
+   "size": 60204
+  },
+  {
+   "path": "korpus-mix/val/r3-kontext-shard-0000.bin",
+   "size": 31714
+  },
+  {
+   "path": "korpus-mix/val/r3-logik-shard-0000.bin",
+   "size": 103054
+  },
+  {
+   "path": "korpus-mix/val/r3-quant-shard-0000.bin",
+   "size": 149099
+  },
+  {
+   "path": "korpus-mix/val/r3-seq-shard-0000.bin",
+   "size": 51310
+  },
+  {
+   "path": "korpus-mix/val/r4-algebra-shard-0000.bin",
+   "size": 57511
+  },
+  {
+   "path": "korpus-mix/val/r4-formel-shard-0000.bin",
+   "size": 60652
+  },
+  {
+   "path": "korpus-mix/val/r4-kontext-shard-0000.bin",
+   "size": 31822
+  },
+  {
+   "path": "korpus-mix/val/r4-logik-shard-0000.bin",
+   "size": 106902
+  },
+  {
+   "path": "korpus-mix/val/r4-quant-shard-0000.bin",
+   "size": 150464
+  },
+  {
+   "path": "korpus-mix/val/r4-seq-shard-0000.bin",
+   "size": 51600
+  },
+  {
+   "path": "korpus-mix/val/r5-algebra-shard-0000.bin",
+   "size": 57157
+  },
+  {
+   "path": "korpus-mix/val/r5-formel-shard-0000.bin",
+   "size": 60385
+  },
+  {
+   "path": "korpus-mix/val/r5-kontext-shard-0000.bin",
+   "size": 32094
+  },
+  {
+   "path": "korpus-mix/val/r5-logik-shard-0000.bin",
+   "size": 103704
+  },
+  {
+   "path": "korpus-mix/val/r5-quant-shard-0000.bin",
+   "size": 148788
+  },
+  {
+   "path": "korpus-mix/val/r5-seq-shard-0000.bin",
+   "size": 51768
+  },
+  {
+   "path": "korpus-mix/val/r6-algebra-shard-0000.bin",
+   "size": 56630
+  },
+  {
+   "path": "korpus-mix/val/r6-formel-shard-0000.bin",
+   "size": 60266
+  },
+  {
+   "path": "korpus-mix/val/r6-kontext-shard-0000.bin",
+   "size": 31919
+  },
+  {
+   "path": "korpus-mix/val/r6-logik-shard-0000.bin",
+   "size": 105245
+  },
+  {
+   "path": "korpus-mix/val/r6-quant-shard-0000.bin",
+   "size": 149880
+  },
+  {
+   "path": "korpus-mix/val/r6-seq-shard-0000.bin",
+   "size": 51496
+  },
+  {
+   "path": "korpus-mix/val/r7-algebra-shard-0000.bin",
+   "size": 56259
+  },
+  {
+   "path": "korpus-mix/val/r7-formel-shard-0000.bin",
+   "size": 60399
+  },
+  {
+   "path": "korpus-mix/val/r7-kontext-shard-0000.bin",
+   "size": 31955
+  },
+  {
+   "path": "korpus-mix/val/r7-logik-shard-0000.bin",
+   "size": 104577
+  },
+  {
+   "path": "korpus-mix/val/r7-quant-shard-0000.bin",
+   "size": 150341
+  },
+  {
+   "path": "korpus-mix/val/r7-seq-shard-0000.bin",
+   "size": 51290
+  },
+  {
+   "path": "korpus-mix/val/r8-algebra-shard-0000.bin",
+   "size": 57036
+  },
+  {
+   "path": "korpus-mix/val/r8-formel-shard-0000.bin",
+   "size": 60413
+  },
+  {
+   "path": "korpus-mix/val/r8-kontext-shard-0000.bin",
+   "size": 31929
+  },
+  {
+   "path": "korpus-mix/val/r8-logik-shard-0000.bin",
+   "size": 103610
+  },
+  {
+   "path": "korpus-mix/val/r8-quant-shard-0000.bin",
+   "size": 149813
+  },
+  {
+   "path": "korpus-mix/val/r8-seq-shard-0000.bin",
+   "size": 51736
+  },
+  {
+   "path": "korpus-mix/val/r9-algebra-shard-0000.bin",
+   "size": 57812
+  },
+  {
+   "path": "korpus-mix/val/r9-formel-shard-0000.bin",
+   "size": 60751
+  },
+  {
+   "path": "korpus-mix/val/r9-kontext-shard-0000.bin",
+   "size": 31843
+  },
+  {
+   "path": "korpus-mix/val/r9-logik-shard-0000.bin",
+   "size": 108420
+  },
+  {
+   "path": "korpus-mix/val/r9-quant-shard-0000.bin",
+   "size": 150980
+  },
+  {
+   "path": "korpus-mix/val/r9-seq-shard-0000.bin",
+   "size": 51249
+  },
+  {
+   "path": "korpus-neu/algebra/train/manifest.json",
+   "size": 1045
+  },
+  {
+   "path": "korpus-neu/algebra/train/shard-0000.bin",
+   "size": 729671
+  },
+  {
+   "path": "korpus-neu/algebra/val/manifest.json",
+   "size": 1002
+  },
+  {
+   "path": "korpus-neu/algebra/val/shard-0000.bin",
+   "size": 114413
+  },
+  {
+   "path": "korpus-neu/formel/train/manifest.json",
+   "size": 1160
+  },
+  {
+   "path": "korpus-neu/formel/train/shard-0000.bin",
+   "size": 1190104
+  },
+  {
+   "path": "korpus-neu/formel/val/manifest.json",
+   "size": 1141
+  },
+  {
+   "path": "korpus-neu/formel/val/shard-0000.bin",
+   "size": 120547
+  },
+  {
+   "path": "korpus-neu/kontext/train/manifest.json",
+   "size": 413
+  },
+  {
+   "path": "korpus-neu/kontext/train/shard-0000.bin",
+   "size": 962940
+  },
+  {
+   "path": "korpus-neu/kontext/val/manifest.json",
+   "size": 411
+  },
+  {
+   "path": "korpus-neu/kontext/val/shard-0000.bin",
+   "size": 108495
+  },
+  {
+   "path": "korpus-neu/logik/train/manifest.json",
+   "size": 1226
+  },
+  {
+   "path": "korpus-neu/logik/train/shard-0000.bin",
+   "size": 2152337
+  },
+  {
+   "path": "korpus-neu/logik/val/manifest.json",
+   "size": 1200
+  },
+  {
+   "path": "korpus-neu/logik/val/shard-0000.bin",
+   "size": 210409
+  },
+  {
+   "path": "korpus-neu/quant/jsonl/train.jsonl",
+   "size": 2425425
+  },
+  {
+   "path": "korpus-neu/quant/jsonl/val.jsonl",
+   "size": 255331
+  },
+  {
+   "path": "korpus-neu/quant/train/manifest.json",
+   "size": 1312
+  },
+  {
+   "path": "korpus-neu/quant/train/shard-0000.bin",
+   "size": 1893136
+  },
+  {
+   "path": "korpus-neu/quant/val/manifest.json",
+   "size": 1284
+  },
+  {
+   "path": "korpus-neu/quant/val/shard-0000.bin",
+   "size": 201512
+  },
+  {
+   "path": "korpus-neu/seq/jsonl/train.jsonl",
+   "size": 1477670
+  },
+  {
+   "path": "korpus-neu/seq/jsonl/val.jsonl",
+   "size": 161862
+  },
+  {
+   "path": "korpus-neu/seq/train/manifest.json",
+   "size": 1334
+  },
+  {
+   "path": "korpus-neu/seq/train/shard-0000.bin",
+   "size": 896178
+  },
+  {
+   "path": "korpus-neu/seq/val/manifest.json",
+   "size": 1307
+  },
+  {
+   "path": "korpus-neu/seq/val/shard-0000.bin",
+   "size": 102831
+  },
+  {
+   "path": "korpus-neu/train/algebra-shard-0000.bin",
+   "size": 729671
+  },
+  {
+   "path": "korpus-neu/train/formel-shard-0000.bin",
+   "size": 1190104
+  },
+  {
+   "path": "korpus-neu/train/kontext-shard-0000.bin",
+   "size": 962940
+  },
+  {
+   "path": "korpus-neu/train/logik-shard-0000.bin",
+   "size": 2152337
+  },
+  {
+   "path": "korpus-neu/train/manifest.json",
+   "size": 5213
+  },
+  {
+   "path": "korpus-neu/train/quant-shard-0000.bin",
+   "size": 1893136
+  },
+  {
+   "path": "korpus-neu/train/seq-shard-0000.bin",
+   "size": 896178
+  },
+  {
+   "path": "korpus-neu/val/algebra-shard-0000.bin",
+   "size": 114413
+  },
+  {
+   "path": "korpus-neu/val/formel-shard-0000.bin",
+   "size": 120547
+  },
+  {
+   "path": "korpus-neu/val/kontext-shard-0000.bin",
+   "size": 108495
+  },
+  {
+   "path": "korpus-neu/val/logik-shard-0000.bin",
+   "size": 210409
+  },
+  {
+   "path": "korpus-neu/val/manifest.json",
+   "size": 5094
+  },
+  {
+   "path": "korpus-neu/val/quant-shard-0000.bin",
+   "size": 201512
+  },
+  {
+   "path": "korpus-neu/val/seq-shard-0000.bin",
+   "size": 102831
+  },
+  {
+   "path": "korpus_lade.log",
+   "size": 1746
+  },
+  {
+   "path": "lauf-status.txt",
+   "size": 68
+  },
+  {
+   "path": "log-accum.txt",
+   "size": 926
+  },
+  {
+   "path": "log-g16k.txt",
+   "size": 371
+  },
+  {
+   "path": "logs/mittel-mix-1795213668.jsonl",
+   "size": 12865
+  },
+  {
+   "path": "logs/mix500-1795185500.jsonl",
+   "size": 299
+  },
+  {
+   "path": "logs/mix500-1795185627.jsonl",
+   "size": 299
+  },
+  {
+   "path": "logs/mix500-1795185790.jsonl",
+   "size": 299
+  },
+  {
+   "path": "logs/mix500-1795185988.jsonl",
+   "size": 450
+  },
+  {
+   "path": "logs/mix500-1795188122.jsonl",
+   "size": 1227
+  },
+  {
+   "path": "logs/mix500-1795189360.jsonl",
+   "size": 450
+  },
+  {
+   "path": "logs/mix500-1795190458.jsonl",
+   "size": 2633
+  },
+  {
+   "path": "logs/mix500-korpus-1795198233.jsonl",
+   "size": 3000
+  },
+  {
+   "path": "logs/mix500-korpus-1795203995.jsonl",
+   "size": 1652
+  },
+  {
+   "path": "logs/mix500-korpus-1795208793.jsonl",
+   "size": 1134
+  },
+  {
+   "path": "logs/mix500-korpus-1795209806.jsonl",
+   "size": 4683
+  },
+  {
+   "path": "mittel.toml",
+   "size": 614
+  },
+  {
+   "path": "result-accum.txt",
+   "size": 31
+  },
+  {
+   "path": "result-g16k.txt",
+   "size": 37
+  },
+  {
+   "path": "sedy2xvfc",
+   "size": 1134
+  },
+  {
+   "path": "setup.log",
+   "size": 2053
+  },
+  {
+   "path": "shiro",
+   "size": 11202320
+  },
+  {
+   "path": "shiro-code/Cargo.lock",
+   "size": 203848
+  },
+  {
+   "path": "shiro-code/Cargo.toml",
+   "size": 1713
+  },
+  {
+   "path": "shiro-code/configs/add-2d.toml",
+   "size": 846
+  },
+  {
+   "path": "shiro-code/configs/add-eval.toml",
+   "size": 860
+  },
+  {
+   "path": "shiro-code/configs/bench-tokens.toml",
+   "size": 583
+  },
+  {
+   "path": "shiro-code/configs/capabilities/sequence_reasoning.toml",
+   "size": 6631
+  },
+  {
+   "path": "shiro-code/configs/eval-korpus.toml",
+   "size": 1108
+  },
+  {
+   "path": "shiro-code/configs/eval.kontext-zero-500.toml",
+   "size": 1220
+  },
+  {
+   "path": "shiro-code/configs/eval.kontext-zero.toml",
+   "size": 1057
+  },
+  {
+   "path": "shiro-code/configs/eval.micro-logic-small.toml",
+   "size": 985
+  },
+  {
+   "path": "shiro-code/configs/eval500-mix.toml",
+   "size": 1871
+  },
+  {
+   "path": "shiro-code/configs/model.micro.toml",
+   "size": 583
+  },
+  {
+   "path": "shiro-code/configs/model.small.toml",
+   "size": 969
+  },
+  {
+   "path": "shiro-code/configs/train.algebra.toml",
+   "size": 1642
+  },
+  {
+   "path": "shiro-code/configs/train.format.toml",
+   "size": 901
+  },
+  {
+   "path": "shiro-code/configs/train.games.toml",
+   "size": 1418
+  },
+  {
+   "path": "shiro-code/configs/train.kombi-add.toml",
+   "size": 3575
+  },
+  {
+   "path": "shiro-code/configs/train.kombi-delta.toml",
+   "size": 2482
+  },
+  {
+   "path": "shiro-code/configs/train.kombi-kontrolle.toml",
+   "size": 2768
+  },
+  {
+   "path": "shiro-code/configs/train.kombi-mathe.toml",
+   "size": 3002
+  },
+  {
+   "path": "shiro-code/configs/train.kombi-mathe2.toml",
+   "size": 2970
+  },
+  {
+   "path": "shiro-code/configs/train.kombi.toml",
+   "size": 1623
+  },
+  {
+   "path": "shiro-code/configs/train.logic-large.toml",
+   "size": 1279
+  },
+  {
+   "path": "shiro-code/configs/train.logic-refocus-20261110.toml",
+   "size": 752
+  },
+  {
+   "path": "shiro-code/configs/train.logic.toml",
+   "size": 1532
+  },
+  {
+   "path": "shiro-code/configs/train.micro-smoke.toml",
+   "size": 849
+  },
+  {
+   "path": "shiro-code/configs/train.micro.toml",
+   "size": 879
+  },
+  {
+   "path": "shiro-code/configs/train.mittel.toml",
+   "size": 1144
+  },
+  {
+   "path": "shiro-code/configs/train.quant.toml",
+   "size": 946
+  },
+  {
+   "path": "shiro-code/configs/train.semantics.toml",
+   "size": 912
+  },
+  {
+   "path": "shiro-code/configs/train.seq-small.toml",
+   "size": 1439
+  },
+  {
+   "path": "shiro-code/configs/train.seq.toml",
+   "size": 1203
+  },
+  {
+   "path": "shiro-code/configs/train.small.toml",
+   "size": 1479
+  },
+  {
+   "path": "shiro-code/configs/train.smoke.toml",
+   "size": 794
+  },
+  {
+   "path": "shiro-code/configs/train100-sanity.toml",
+   "size": 926
+  },
+  {
+   "path": "shiro-code/configs/train500-korpus.toml",
+   "size": 2129
+  },
+  {
+   "path": "shiro-code/configs/train500-mix.toml",
+   "size": 2727
+  },
+  {
+   "path": "shiro-code/configs/train500-tuning.toml",
+   "size": 2197
+  },
+  {
+   "path": "shiro-code/src/agent.rs",
+   "size": 259850
+  },
+  {
+   "path": "shiro-code/src/backend.rs",
+   "size": 10115
+  },
+  {
+   "path": "shiro-code/src/checkpoint.rs",
+   "size": 13297
+  },
+  {
+   "path": "shiro-code/src/cli.rs",
+   "size": 100771
+  },
+  {
+   "path": "shiro-code/src/config.rs",
+   "size": 17670
+  },
+  {
+   "path": "shiro-code/src/data/algebra.rs",
+   "size": 56418
+  },
+  {
+   "path": "shiro-code/src/data/backup.rs",
+   "size": 5653
+  },
+  {
+   "path": "shiro-code/src/data/bruch.rs",
+   "size": 9768
+  },
+  {
+   "path": "shiro-code/src/data/bytes.rs",
+   "size": 6476
+  },
+  {
+   "path": "shiro-code/src/data/curriculum.rs",
+   "size": 8501
+  },
+  {
+   "path": "shiro-code/src/data/detektiv.rs",
+   "size": 22696
+  },
+  {
+   "path": "shiro-code/src/data/einheit.rs",
+   "size": 10675
+  },
+  {
+   "path": "shiro-code/src/data/folge.rs",
+   "size": 18480
+  },
+  {
+   "path": "shiro-code/src/data/format.rs",
+   "size": 13218
+  },
+  {
+   "path": "shiro-code/src/data/formatgen.rs",
+   "size": 57993
+  },
+  {
+   "path": "shiro-code/src/data/formats.rs",
+   "size": 15441
+  },
+  {
+   "path": "shiro-code/src/data/formel.rs",
+   "size": 95551
+  },
+  {
+   "path": "shiro-code/src/data/games.rs",
+   "size": 178077
+  },
+  {
+   "path": "shiro-code/src/data/generate.rs",
+   "size": 17767
+  },
+  {
+   "path": "shiro-code/src/data/geometrie.rs",
+   "size": 19762
+  },
+  {
+   "path": "shiro-code/src/data/geschlossen.rs",
+   "size": 16643
+  },
+  {
+   "path": "shiro-code/src/data/gleichung.rs",
+   "size": 16016
+  },
+  {
+   "path": "shiro-code/src/data/kontext.rs",
+   "size": 41255
+  },
+  {
+   "path": "shiro-code/src/data/loader.rs",
+   "size": 20621
+  },
+  {
+   "path": "shiro-code/src/data/logic.rs",
+   "size": 119222
+  },
+  {
+   "path": "shiro-code/src/data/manifest.rs",
+   "size": 9429
+  },
+  {
+   "path": "shiro-code/src/data/mathverify.rs",
+   "size": 9141
+  },
+  {
+   "path": "shiro-code/src/data/mix.rs",
+   "size": 7217
+  },
+  {
+   "path": "shiro-code/src/data/mod.rs",
+   "size": 1507
+  },
+  {
+   "path": "shiro-code/src/data/orthographie.rs",
+   "size": 9498
+  },
+  {
+   "path": "shiro-code/src/data/paraphrase.rs",
+   "size": 20521
+  },
+  {
+   "path": "shiro-code/src/data/potenzen.rs",
+   "size": 20538
+  },
+  {
+   "path": "shiro-code/src/data/preflight.rs",
+   "size": 7697
+  },
+  {
+   "path": "shiro-code/src/data/prozent.rs",
+   "size": 7965
+  },
+  {
+   "path": "shiro-code/src/data/quant.rs",
+   "size": 61860
+  },
+  {
+   "path": "shiro-code/src/data/regel.rs",
+   "size": 9524
+  },
+  {
+   "path": "shiro-code/src/data/satzmuster.rs",
+   "size": 5085
+  },
+  {
+   "path": "shiro-code/src/data/seeds.rs",
+   "size": 6001
+  },
+  {
+   "path": "shiro-code/src/data/semantics.rs",
+   "size": 57454
+  },
+  {
+   "path": "shiro-code/src/data/seq.rs",
+   "size": 109773
+  },
+  {
+   "path": "shiro-code/src/data/seqgen.rs",
+   "size": 74715
+  },
+  {
+   "path": "shiro-code/src/data/si.rs",
+   "size": 11212
+  },
+  {
+   "path": "shiro-code/src/data/sprachlogik.rs",
+   "size": 14875
+  },
+  {
+   "path": "shiro-code/src/data/sprachmix.rs",
+   "size": 18675
+  },
+  {
+   "path": "shiro-code/src/data/textimport.rs",
+   "size": 10120
+  },
+  {
+   "path": "shiro-code/src/data/uebersetzung.rs",
+   "size": 9526
+  },
+  {
+   "path": "shiro-code/src/data/vielfalt.rs",
+   "size": 13180
+  },
+  {
+   "path": "shiro-code/src/data/vielfaltmessung.rs",
+   "size": 5592
+  },
+  {
+   "path": "shiro-code/src/data/zahl.rs",
+   "size": 15771
+  },
+  {
+   "path": "shiro-code/src/error.rs",
+   "size": 336
+  },
+  {
+   "path": "shiro-code/src/hub.rs",
+   "size": 8786
+  },
+  {
+   "path": "shiro-code/src/lib.rs",
+   "size": 869
+  },
+  {
+   "path": "shiro-code/src/logging.rs",
+   "size": 8246
+  },
+  {
+   "path": "shiro-code/src/main.rs",
+   "size": 161309
+  },
+  {
+   "path": "shiro-code/src/model/lm.rs",
+   "size": 53447
+  },
+  {
+   "path": "shiro-code/src/model/mod.rs",
+   "size": 541
+  },
+  {
+   "path": "shiro-code/src/model/ops.rs",
+   "size": 11974
+  },
+  {
+   "path": "shiro-code/src/model/safetensors.rs",
+   "size": 46579
+  },
+  {
+   "path": "shiro-code/src/model/tiny.rs",
+   "size": 22935
+  },
+  {
+   "path": "shiro-code/src/probe.rs",
+   "size": 61038
+  },
+  {
+   "path": "shiro-code/src/testutil.rs",
+   "size": 2287
+  },
+  {
+   "path": "shiro-code/src/train/checkpoint_verify.rs",
+   "size": 6714
+  },
+  {
+   "path": "shiro-code/src/train/mod.rs",
+   "size": 516
+  },
+  {
+   "path": "shiro-code/src/train/state.rs",
+   "size": 10439
+  },
+  {
+   "path": "shiro-code/src/train/trainer.rs",
+   "size": 19647
+  },
+  {
+   "path": "shiro.exe",
+   "size": 11488768
+  },
+  {
+   "path": "start-fehler",
+   "size": 58
+  },
+  {
+   "path": "target/.rustc_info.json",
+   "size": 1265
+  },
+  {
+   "path": "target/CACHEDIR.TAG",
+   "size": 177
+  },
+  {
+   "path": "target/release/.cargo-artifact-lock",
+   "size": 0
+  },
+  {
+   "path": "target/release/.cargo-build-lock",
+   "size": 0
+  },
+  {
+   "path": "target/release/.cargo-lock",
+   "size": 0
+  },
+  {
+   "path": "target/release/build/allocator-api2/aed85339852a642a/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/allocator-api2/aed85339852a642a/fingerprint/output-lib-allocator_api2",
+   "size": 635
+  },
+  {
+   "path": "target/release/build/allocator-api2/aed85339852a642a/out/allocator_api2-aed85339852a642a.allocator_api2.29d47d46f629f6ad-cgu.0.rcgu.o",
+   "size": 0
+  },
+  {
+   "path": "target/release/build/allocator-api2/aed85339852a642a/out/allocator_api2-aed85339852a642a.d",
+   "size": 6584
+  },
+  {
+   "path": "target/release/build/allocator-api2/aed85339852a642a/out/liballocator_api2-aed85339852a642a.rmeta",
+   "size": 850322
+  },
+  {
+   "path": "target/release/build/autocfg/98eb6c6a6f9b0067/fingerprint/dep-lib-autocfg",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/autocfg/98eb6c6a6f9b0067/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/autocfg/98eb6c6a6f9b0067/fingerprint/lib-autocfg",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/autocfg/98eb6c6a6f9b0067/fingerprint/lib-autocfg.json",
+   "size": 360
+  },
+  {
+   "path": "target/release/build/autocfg/98eb6c6a6f9b0067/fingerprint/output-lib-autocfg",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/autocfg/98eb6c6a6f9b0067/out/autocfg-98eb6c6a6f9b0067.d",
+   "size": 1663
+  },
+  {
+   "path": "target/release/build/autocfg/98eb6c6a6f9b0067/out/libautocfg-98eb6c6a6f9b0067.rlib",
+   "size": 653404
+  },
+  {
+   "path": "target/release/build/autocfg/98eb6c6a6f9b0067/out/libautocfg-98eb6c6a6f9b0067.rmeta",
+   "size": 83009
+  },
+  {
+   "path": "target/release/build/bytes/ff44098771d5b160/fingerprint/dep-lib-bytes",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/bytes/ff44098771d5b160/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/bytes/ff44098771d5b160/fingerprint/lib-bytes",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/bytes/ff44098771d5b160/fingerprint/lib-bytes.json",
+   "size": 428
+  },
+  {
+   "path": "target/release/build/bytes/ff44098771d5b160/fingerprint/output-lib-bytes",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/bytes/ff44098771d5b160/out/bytes-ff44098771d5b160.d",
+   "size": 6677
+  },
+  {
+   "path": "target/release/build/bytes/ff44098771d5b160/out/libbytes-ff44098771d5b160.rlib",
+   "size": 1155166
+  },
+  {
+   "path": "target/release/build/bytes/ff44098771d5b160/out/libbytes-ff44098771d5b160.rmeta",
+   "size": 875800
+  },
+  {
+   "path": "target/release/build/cfg-if/bd7fdbdc4037e2fb/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/cfg-if/bd7fdbdc4037e2fb/fingerprint/output-lib-cfg_if",
+   "size": 635
+  },
+  {
+   "path": "target/release/build/cfg-if/bd7fdbdc4037e2fb/out/cfg_if-bd7fdbdc4037e2fb.cfg_if.f4499222bf087f7b-cgu.0.rcgu.o",
+   "size": 0
+  },
+  {
+   "path": "target/release/build/cfg-if/bd7fdbdc4037e2fb/out/cfg_if-bd7fdbdc4037e2fb.d",
+   "size": 610
+  },
+  {
+   "path": "target/release/build/cfg-if/bd7fdbdc4037e2fb/out/libcfg_if-bd7fdbdc4037e2fb.rmeta",
+   "size": 5875
+  },
+  {
+   "path": "target/release/build/cfg_aliases/c3e88ea8537aa52b/fingerprint/dep-lib-cfg_aliases",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/cfg_aliases/c3e88ea8537aa52b/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/cfg_aliases/c3e88ea8537aa52b/fingerprint/lib-cfg_aliases",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/cfg_aliases/c3e88ea8537aa52b/fingerprint/lib-cfg_aliases.json",
+   "size": 367
+  },
+  {
+   "path": "target/release/build/cfg_aliases/c3e88ea8537aa52b/fingerprint/output-lib-cfg_aliases",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/cfg_aliases/c3e88ea8537aa52b/out/cfg_aliases-c3e88ea8537aa52b.d",
+   "size": 660
+  },
+  {
+   "path": "target/release/build/cfg_aliases/c3e88ea8537aa52b/out/libcfg_aliases-c3e88ea8537aa52b.rlib",
+   "size": 20236
+  },
+  {
+   "path": "target/release/build/cfg_aliases/c3e88ea8537aa52b/out/libcfg_aliases-c3e88ea8537aa52b.rmeta",
+   "size": 17994
+  },
+  {
+   "path": "target/release/build/const_fn/45f17982c825663d/fingerprint/build-script-build-script-build",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/const_fn/45f17982c825663d/fingerprint/build-script-build-script-build.json",
+   "size": 381
+  },
+  {
+   "path": "target/release/build/const_fn/45f17982c825663d/fingerprint/dep-build-script-build-script-build",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/const_fn/45f17982c825663d/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/const_fn/45f17982c825663d/fingerprint/output-build-script-build-script-build",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/const_fn/45f17982c825663d/out/build_script_build",
+   "size": 628200
+  },
+  {
+   "path": "target/release/build/const_fn/45f17982c825663d/out/build_script_build.d",
+   "size": 456
+  },
+  {
+   "path": "target/release/build/crossbeam-utils/4d2d9aa5e533aa0c/fingerprint/build-script-build-script-build",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/crossbeam-utils/4d2d9aa5e533aa0c/fingerprint/build-script-build-script-build.json",
+   "size": 448
+  },
+  {
+   "path": "target/release/build/crossbeam-utils/4d2d9aa5e533aa0c/fingerprint/dep-build-script-build-script-build",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/crossbeam-utils/4d2d9aa5e533aa0c/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/crossbeam-utils/4d2d9aa5e533aa0c/fingerprint/output-build-script-build-script-build",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/crossbeam-utils/4d2d9aa5e533aa0c/out/build_script_build",
+   "size": 499976
+  },
+  {
+   "path": "target/release/build/crossbeam-utils/4d2d9aa5e533aa0c/out/build_script_build.d",
+   "size": 1079
+  },
+  {
+   "path": "target/release/build/equivalent/eca2f76d38d749a5/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/equivalent/eca2f76d38d749a5/fingerprint/output-lib-equivalent",
+   "size": 635
+  },
+  {
+   "path": "target/release/build/equivalent/eca2f76d38d749a5/out/equivalent-eca2f76d38d749a5.d",
+   "size": 650
+  },
+  {
+   "path": "target/release/build/equivalent/eca2f76d38d749a5/out/equivalent-eca2f76d38d749a5.equivalent.f8a671eec9b91d1a-cgu.0.rcgu.o",
+   "size": 0
+  },
+  {
+   "path": "target/release/build/equivalent/eca2f76d38d749a5/out/libequivalent-eca2f76d38d749a5.rmeta",
+   "size": 8344
+  },
+  {
+   "path": "target/release/build/find-msvc-tools/80cfd8d7ccad5837/fingerprint/dep-lib-find_msvc_tools",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/find-msvc-tools/80cfd8d7ccad5837/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/find-msvc-tools/80cfd8d7ccad5837/fingerprint/lib-find_msvc_tools",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/find-msvc-tools/80cfd8d7ccad5837/fingerprint/lib-find_msvc_tools.json",
+   "size": 376
+  },
+  {
+   "path": "target/release/build/find-msvc-tools/80cfd8d7ccad5837/fingerprint/output-lib-find_msvc_tools",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/find-msvc-tools/80cfd8d7ccad5837/out/find_msvc_tools-80cfd8d7ccad5837.d",
+   "size": 1482
+  },
+  {
+   "path": "target/release/build/find-msvc-tools/80cfd8d7ccad5837/out/libfind_msvc_tools-80cfd8d7ccad5837.rlib",
+   "size": 254218
+  },
+  {
+   "path": "target/release/build/find-msvc-tools/80cfd8d7ccad5837/out/libfind_msvc_tools-80cfd8d7ccad5837.rmeta",
+   "size": 51636
+  },
+  {
+   "path": "target/release/build/foldhash/fbaa38d2d96d2ec0/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/foldhash/fbaa38d2d96d2ec0/fingerprint/output-lib-foldhash",
+   "size": 635
+  },
+  {
+   "path": "target/release/build/foldhash/fbaa38d2d96d2ec0/out/foldhash-fbaa38d2d96d2ec0.d",
+   "size": 1677
+  },
+  {
+   "path": "target/release/build/foldhash/fbaa38d2d96d2ec0/out/foldhash-fbaa38d2d96d2ec0.foldhash.f2cab6887aefc4b2-cgu.0.rcgu.o",
+   "size": 0
+  },
+  {
+   "path": "target/release/build/foldhash/fbaa38d2d96d2ec0/out/libfoldhash-fbaa38d2d96d2ec0.rmeta",
+   "size": 96417
+  },
+  {
+   "path": "target/release/build/ident_case/d7e69d8cf45bf9b9/fingerprint/dep-lib-ident_case",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/ident_case/d7e69d8cf45bf9b9/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/ident_case/d7e69d8cf45bf9b9/fingerprint/lib-ident_case",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/ident_case/d7e69d8cf45bf9b9/fingerprint/lib-ident_case.json",
+   "size": 366
+  },
+  {
+   "path": "target/release/build/ident_case/d7e69d8cf45bf9b9/fingerprint/output-lib-ident_case",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/ident_case/d7e69d8cf45bf9b9/out/ident_case-d7e69d8cf45bf9b9.d",
+   "size": 650
+  },
+  {
+   "path": "target/release/build/ident_case/d7e69d8cf45bf9b9/out/libident_case-d7e69d8cf45bf9b9.rlib",
+   "size": 22162
+  },
+  {
+   "path": "target/release/build/ident_case/d7e69d8cf45bf9b9/out/libident_case-d7e69d8cf45bf9b9.rmeta",
+   "size": 17036
+  },
+  {
+   "path": "target/release/build/libc/63bd193536bf0cca/fingerprint/build-script-build-script-build",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/libc/63bd193536bf0cca/fingerprint/build-script-build-script-build.json",
+   "size": 531
+  },
+  {
+   "path": "target/release/build/libc/63bd193536bf0cca/fingerprint/dep-build-script-build-script-build",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/libc/63bd193536bf0cca/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/libc/63bd193536bf0cca/fingerprint/output-build-script-build-script-build",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/libc/63bd193536bf0cca/out/build_script_build",
+   "size": 656072
+  },
+  {
+   "path": "target/release/build/libc/63bd193536bf0cca/out/build_script_build.d",
+   "size": 404
+  },
+  {
+   "path": "target/release/build/libm/7ab693139b1e3880/fingerprint/build-script-build-script-build",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/libm/7ab693139b1e3880/fingerprint/build-script-build-script-build.json",
+   "size": 531
+  },
+  {
+   "path": "target/release/build/libm/7ab693139b1e3880/fingerprint/dep-build-script-build-script-build",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/libm/7ab693139b1e3880/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/libm/7ab693139b1e3880/fingerprint/output-build-script-build-script-build",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/libm/7ab693139b1e3880/out/build_script_build",
+   "size": 534040
+  },
+  {
+   "path": "target/release/build/libm/7ab693139b1e3880/out/build_script_build.d",
+   "size": 654
+  },
+  {
+   "path": "target/release/build/memchr/b1174c8e7b87d685/fingerprint/dep-lib-memchr",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/memchr/b1174c8e7b87d685/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/memchr/b1174c8e7b87d685/fingerprint/lib-memchr",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/memchr/b1174c8e7b87d685/fingerprint/lib-memchr.json",
+   "size": 476
+  },
+  {
+   "path": "target/release/build/memchr/b1174c8e7b87d685/fingerprint/output-lib-memchr",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/memchr/b1174c8e7b87d685/out/libmemchr-b1174c8e7b87d685.rlib",
+   "size": 1750328
+  },
+  {
+   "path": "target/release/build/memchr/b1174c8e7b87d685/out/libmemchr-b1174c8e7b87d685.rmeta",
+   "size": 1411828
+  },
+  {
+   "path": "target/release/build/memchr/b1174c8e7b87d685/out/memchr-b1174c8e7b87d685.d",
+   "size": 10632
+  },
+  {
+   "path": "target/release/build/memchr/d4489c887b36d0b2/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/memchr/d4489c887b36d0b2/fingerprint/output-lib-memchr",
+   "size": 635
+  },
+  {
+   "path": "target/release/build/memchr/d4489c887b36d0b2/out/libmemchr-d4489c887b36d0b2.rmeta",
+   "size": 1532887
+  },
+  {
+   "path": "target/release/build/memchr/d4489c887b36d0b2/out/memchr-d4489c887b36d0b2.d",
+   "size": 10632
+  },
+  {
+   "path": "target/release/build/memchr/d4489c887b36d0b2/out/memchr-d4489c887b36d0b2.memchr.4ce4542c2b08754-cgu.0.rcgu.o",
+   "size": 0
+  },
+  {
+   "path": "target/release/build/proc-macro2/a580fc0b1b0810f8/fingerprint/build-script-build-script-build",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/proc-macro2/a580fc0b1b0810f8/fingerprint/build-script-build-script-build.json",
+   "size": 490
+  },
+  {
+   "path": "target/release/build/proc-macro2/a580fc0b1b0810f8/fingerprint/dep-build-script-build-script-build",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/proc-macro2/a580fc0b1b0810f8/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/proc-macro2/a580fc0b1b0810f8/fingerprint/output-build-script-build-script-build",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/proc-macro2/a580fc0b1b0810f8/out/build_script_build",
+   "size": 602464
+  },
+  {
+   "path": "target/release/build/proc-macro2/a580fc0b1b0810f8/out/build_script_build.d",
+   "size": 439
+  },
+  {
+   "path": "target/release/build/proc-macro2/f7d23b6f6d753078/run/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/quote/261b8b96c446778b/fingerprint/build-script-build-script-build",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/quote/261b8b96c446778b/fingerprint/build-script-build-script-build.json",
+   "size": 431
+  },
+  {
+   "path": "target/release/build/quote/261b8b96c446778b/fingerprint/dep-build-script-build-script-build",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/quote/261b8b96c446778b/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/quote/261b8b96c446778b/fingerprint/output-build-script-build-script-build",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/quote/261b8b96c446778b/out/build_script_build",
+   "size": 544832
+  },
+  {
+   "path": "target/release/build/quote/261b8b96c446778b/out/build_script_build.d",
+   "size": 406
+  },
+  {
+   "path": "target/release/build/rand_core/450f1db68ae51801/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/rand_core/450f1db68ae51801/fingerprint/output-lib-rand_core",
+   "size": 635
+  },
+  {
+   "path": "target/release/build/rand_core/450f1db68ae51801/out/librand_core-450f1db68ae51801.rmeta",
+   "size": 140926
+  },
+  {
+   "path": "target/release/build/rand_core/450f1db68ae51801/out/rand_core-450f1db68ae51801.d",
+   "size": 2846
+  },
+  {
+   "path": "target/release/build/rand_core/450f1db68ae51801/out/rand_core-450f1db68ae51801.rand_core.9253df5c7d75c616-cgu.0.rcgu.o",
+   "size": 0
+  },
+  {
+   "path": "target/release/build/serde/15033a77c1b858a2/fingerprint/build-script-build-script-build",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/serde/15033a77c1b858a2/fingerprint/build-script-build-script-build.json",
+   "size": 529
+  },
+  {
+   "path": "target/release/build/serde/15033a77c1b858a2/fingerprint/dep-build-script-build-script-build",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/serde/15033a77c1b858a2/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/serde/15033a77c1b858a2/fingerprint/output-build-script-build-script-build",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/serde/15033a77c1b858a2/out/build_script_build",
+   "size": 572048
+  },
+  {
+   "path": "target/release/build/serde/15033a77c1b858a2/out/build_script_build.d",
+   "size": 409
+  },
+  {
+   "path": "target/release/build/serde_core/a351af6b92fbd8da/fingerprint/build-script-build-script-build",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/serde_core/a351af6b92fbd8da/fingerprint/build-script-build-script-build.json",
+   "size": 485
+  },
+  {
+   "path": "target/release/build/serde_core/a351af6b92fbd8da/fingerprint/dep-build-script-build-script-build",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/serde_core/a351af6b92fbd8da/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/serde_core/a351af6b92fbd8da/fingerprint/output-build-script-build-script-build",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/serde_core/a351af6b92fbd8da/out/build_script_build",
+   "size": 574880
+  },
+  {
+   "path": "target/release/build/serde_core/a351af6b92fbd8da/out/build_script_build.d",
+   "size": 434
+  },
+  {
+   "path": "target/release/build/shlex/01ead5ca9e9cfe14/fingerprint/dep-lib-shlex",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/shlex/01ead5ca9e9cfe14/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/shlex/01ead5ca9e9cfe14/fingerprint/lib-shlex",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/shlex/01ead5ca9e9cfe14/fingerprint/lib-shlex.json",
+   "size": 395
+  },
+  {
+   "path": "target/release/build/shlex/01ead5ca9e9cfe14/fingerprint/output-lib-shlex",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/shlex/01ead5ca9e9cfe14/out/libshlex-01ead5ca9e9cfe14.rlib",
+   "size": 122000
+  },
+  {
+   "path": "target/release/build/shlex/01ead5ca9e9cfe14/out/libshlex-01ead5ca9e9cfe14.rmeta",
+   "size": 49382
+  },
+  {
+   "path": "target/release/build/shlex/01ead5ca9e9cfe14/out/shlex-01ead5ca9e9cfe14.d",
+   "size": 937
+  },
+  {
+   "path": "target/release/build/strsim/00e5bc81f6a21b86/fingerprint/dep-lib-strsim",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/strsim/00e5bc81f6a21b86/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/strsim/00e5bc81f6a21b86/fingerprint/lib-strsim",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/strsim/00e5bc81f6a21b86/fingerprint/lib-strsim.json",
+   "size": 359
+  },
+  {
+   "path": "target/release/build/strsim/00e5bc81f6a21b86/fingerprint/output-lib-strsim",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/strsim/00e5bc81f6a21b86/out/libstrsim-00e5bc81f6a21b86.rlib",
+   "size": 432470
+  },
+  {
+   "path": "target/release/build/strsim/00e5bc81f6a21b86/out/libstrsim-00e5bc81f6a21b86.rmeta",
+   "size": 68840
+  },
+  {
+   "path": "target/release/build/strsim/00e5bc81f6a21b86/out/strsim-00e5bc81f6a21b86.d",
+   "size": 614
+  },
+  {
+   "path": "target/release/build/unicode-ident/e0f1e63d7726ff07/fingerprint/dep-lib-unicode_ident",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/unicode-ident/e0f1e63d7726ff07/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/unicode-ident/e0f1e63d7726ff07/fingerprint/lib-unicode_ident",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/unicode-ident/e0f1e63d7726ff07/fingerprint/lib-unicode_ident.json",
+   "size": 371
+  },
+  {
+   "path": "target/release/build/unicode-ident/e0f1e63d7726ff07/fingerprint/output-lib-unicode_ident",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/unicode-ident/e0f1e63d7726ff07/out/libunicode_ident-e0f1e63d7726ff07.rlib",
+   "size": 52606
+  },
+  {
+   "path": "target/release/build/unicode-ident/e0f1e63d7726ff07/out/libunicode_ident-e0f1e63d7726ff07.rmeta",
+   "size": 34671
+  },
+  {
+   "path": "target/release/build/unicode-ident/e0f1e63d7726ff07/out/unicode_ident-e0f1e63d7726ff07.d",
+   "size": 1061
+  },
+  {
+   "path": "target/release/build/unicode-segmentation/9bfbc455b51f2417/fingerprint/dep-lib-unicode_segmentation",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/unicode-segmentation/9bfbc455b51f2417/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/unicode-segmentation/9bfbc455b51f2417/fingerprint/lib-unicode_segmentation",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/unicode-segmentation/9bfbc455b51f2417/fingerprint/lib-unicode_segmentation.json",
+   "size": 396
+  },
+  {
+   "path": "target/release/build/unicode-segmentation/9bfbc455b51f2417/fingerprint/output-lib-unicode_segmentation",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/unicode-segmentation/9bfbc455b51f2417/out/libunicode_segmentation-9bfbc455b51f2417.rlib",
+   "size": 1296930
+  },
+  {
+   "path": "target/release/build/unicode-segmentation/9bfbc455b51f2417/out/libunicode_segmentation-9bfbc455b51f2417.rmeta",
+   "size": 1096352
+  },
+  {
+   "path": "target/release/build/unicode-segmentation/9bfbc455b51f2417/out/unicode_segmentation-9bfbc455b51f2417.d",
+   "size": 2382
+  },
+  {
+   "path": "target/release/build/version_check/3c453785942ff9e2/fingerprint/dep-lib-version_check",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/version_check/3c453785942ff9e2/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/version_check/3c453785942ff9e2/fingerprint/lib-version_check",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/version_check/3c453785942ff9e2/fingerprint/lib-version_check.json",
+   "size": 373
+  },
+  {
+   "path": "target/release/build/version_check/3c453785942ff9e2/fingerprint/output-lib-version_check",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/version_check/3c453785942ff9e2/out/libversion_check-3c453785942ff9e2.rlib",
+   "size": 421578
+  },
+  {
+   "path": "target/release/build/version_check/3c453785942ff9e2/out/libversion_check-3c453785942ff9e2.rmeta",
+   "size": 75795
+  },
+  {
+   "path": "target/release/build/version_check/3c453785942ff9e2/out/version_check-3c453785942ff9e2.d",
+   "size": 1799
+  },
+  {
+   "path": "target/release/build/zerocopy/03d287175d9403a1/fingerprint/build-script-build-script-build",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/zerocopy/03d287175d9403a1/fingerprint/build-script-build-script-build.json",
+   "size": 573
+  },
+  {
+   "path": "target/release/build/zerocopy/03d287175d9403a1/fingerprint/dep-build-script-build-script-build",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/zerocopy/03d287175d9403a1/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/zerocopy/03d287175d9403a1/fingerprint/output-build-script-build-script-build",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/zerocopy/03d287175d9403a1/out/build_script_build",
+   "size": 635632
+  },
+  {
+   "path": "target/release/build/zerocopy/03d287175d9403a1/out/build_script_build.d",
+   "size": 421
+  },
+  {
+   "path": "target/release/build/zmij/dce1c6f772e37121/fingerprint/build-script-build-script-build",
+   "size": 16
+  },
+  {
+   "path": "target/release/build/zmij/dce1c6f772e37121/fingerprint/build-script-build-script-build.json",
+   "size": 388
+  },
+  {
+   "path": "target/release/build/zmij/dce1c6f772e37121/fingerprint/dep-build-script-build-script-build",
+   "size": 14
+  },
+  {
+   "path": "target/release/build/zmij/dce1c6f772e37121/fingerprint/invoked.timestamp",
+   "size": 48
+  },
+  {
+   "path": "target/release/build/zmij/dce1c6f772e37121/fingerprint/output-build-script-build-script-build",
+   "size": 85
+  },
+  {
+   "path": "target/release/build/zmij/dce1c6f772e37121/out/build_script_build",
+   "size": 549944
+  },
+  {
+   "path": "target/release/build/zmij/dce1c6f772e37121/out/build_script_build.d",
+   "size": 401
+  },
+  {
+   "path": "train.toml",
+   "size": 1707
+  },
+  {
+   "path": "train4.toml",
+   "size": 1134
+  },
+  {
+   "path": "train6.toml",
+   "size": 1132
+  },
+  {
+   "path": "train8.toml",
+   "size": 1133
+  },
+  {
+   "path": "validierung/mix500-korpus-step1000.txt",
+   "size": 0
+  },
+  {
+   "path": "vram-accum.txt",
+   "size": 3061
+  },
+  {
+   "path": "vram-g16k.txt",
+   "size": 54121
+  }
+ ]
+}

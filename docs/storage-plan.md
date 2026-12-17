@@ -1,5 +1,10 @@
 # Storage-Plan: RunPod-Volume aufgeben (bis 20.12.2026)
 
+> **Erledigt am 17.12.2026.** Das Global-Volume `shiro-projekt` (22,97 GB,
+> 2,07 $/Monat) ist nach Hugging Face übertragen und gelöscht, der Transfer-Pod
+> beendet. Auf dem Konto laufen keine Pods und keine Volumes mehr. Was wo liegt
+> und wie es geprüft wurde: [datenablage.md](datenablage.md).
+
 Ziel: kein bezahltes RunPod-Volume mehr. Das Volume kostet 6,57 $/Monat
 (69 GB). Die Container-Disk eines Pods (50 GB) ist im Pod-Preis enthalten
 und reicht für einen Lauf.
